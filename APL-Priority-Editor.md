@@ -52,7 +52,7 @@ The table below lists every field, shown for the Warrior's Arms priority: list n
 | Action Lists | Action Name | choice | In some cases | 61 choices | Specify the action to cancel; the result is that the addon will allow the channel to be removed immediately. |
 | Action Lists | Buff Name | choice | In some cases | 29 choices | Specify the buff to remove. |
 | Action Lists | Action List | choice | Yes | cd_racials; pre_pull_move; pre_pull_stance; precombat; sunder_armor | n/a |
-| Action Lists | Max Energy | toggle | In some cases | n/a | When checked, this entry will require that the player have enough energy to trigger Ferocious Bite's full damage bonus. |
+| Action Lists | Max Energy | toggle | In some cases | n/a | When checked, this entry waits until the player has enough energy for the ability's full bonus from extra energy. |
 | Action Lists | Potion | choice | In some cases | Default | n/a |
 | Action Lists | Seconds | text | In some cases | n/a | n/a |
 | Action Lists | Window Name | choice | In some cases | n/a | Specify the rotation window to open or close. |

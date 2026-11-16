@@ -22,11 +22,11 @@ The table is generated from the definitions. The "Offered by" column names the o
 | Call | Parameters | Offered by | Used by |
 |---|---|---|---|
 | `RegisterAbilities` | `abilities` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
-| `RegisterAbility` | `ability, data` | class, shared, race | Shared, Warrior |
+| `RegisterAbility` | `ability, data` | class, shared, race | Shared, Warrior, Mage, Warlock |
 | `RegisterAura` | `aura, data` | class, shared, race | Shared |
 | `RegisterAuras` | `auras` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterCombatLogEvent` | `func` | class | n/a |
-| `RegisterCostMod` | `def` | class, shared, race | Shared, Druid, Rogue, Shaman, Mage, Priest |
+| `RegisterCostMod` | `def` | class, shared, race | Shared, Druid, Rogue, Shaman, Hunter, Mage, Priest |
 | `RegisterCycle` | `func` | class | n/a |
 | `RegisterEvent` | `event, func` | class | Warrior, Shaman, Hunter |
 | `RegisterGcdMod` | `def` | class | Druid |
@@ -48,7 +48,7 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterRanges` | `...` | class | n/a |
 | `RegisterReaction` | `name, data` | class | Warrior, Paladin, Priest, Warlock |
 | `RegisterRecheck` | `func` | class | n/a |
-| `RegisterRegenMod` | `def` | race | Shared |
+| `RegisterRegenMod` | `def` | shared, race | Shared |
 | `RegisterResource` | `resourceID, regen, model, meta` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterResourceMod` | `def` | shared, race | Shared |
 | `RegisterSelector` | `key, target, condition` | class | Druid, Paladin, Mage, Warlock |
@@ -116,7 +116,7 @@ The shared and race objects offer `RegisterResourceMod({ max = pct })`, which ra
 race:RegisterResourceMod({ max = 0.05 })
 ```
 
-The race object also offers `RegisterRegenMod({ resource, aura, mult | spirit | share | mp5 })`, a regeneration entry on the class's resource while a player aura is up. From `src/Hekili_Shared/Races/HighOrderSkyborne.lua`:
+The race object and the shared object offer `RegisterRegenMod({ resource, aura, mult | spirit | share | mp5 })`, a regeneration entry on the class's resource while a player aura is up. A shared entry applies to every class (Innervate's is in `src/Hekili_Shared/Shared/Auras.lua`). From `src/Hekili_Shared/Races/HighOrderSkyborne.lua`:
 
 ```lua
 race:RegisterRegenMod({ resource = "mana", aura = "energized", mult = 1.5 })

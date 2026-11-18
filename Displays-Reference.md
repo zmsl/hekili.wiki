@@ -50,6 +50,7 @@ Shown for the **Primary** display; the other displays have the same options.
 |---|---|---|---|---|---|---|
 | Icons | Style | choice | Yes | Classic | Classic; Timeline | Select how this display draws its recommendations. |
 | Icons | Icons Shown | slider | Yes | 3 | 1 to 10, step 1 | Specify the number of recommendations to show. |
+| Icons | Sequences | toggle | Yes | On | n/a | When on, this display runs the priority's sequence and strict_sequence lines. |
 | Icons | Forecast Period | slider | In some cases | 15 | 1.5 to 15, step 0.1 | Specify the amount of time that the addon can look forward to generate a recommendation. |
 | Position | X | slider | Yes | 0 | -640 to 640, step 1 | Set the horizontal position for this display's primary icon relative to the center of the screen. |
 | Position | Y | slider | Yes | -225 | -360 to 360, step 1 | Set the vertical position for this display's primary icon relative to the center of the screen. |

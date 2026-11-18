@@ -30,8 +30,8 @@ Every built-in priority is translated from a rotation at [wowsims.com](https://w
 | Shaman | Elemental | Elemental (wowsims.com) | n/a |
 | Shaman | Enhancement | Enhancement (wowsims.com) | n/a |
 | Shaman | Restoration | None: no priorities on Forever | n/a |
-| Hunter | Beast Mastery | Beast Mastery Turret (wowsims.com) | Beast Mastery (wowsims.com) |
-| Hunter | Marksmanship | Marksmanship Turret (wowsims.com) | Marksmanship (wowsims.com) |
+| Hunter | Beast Mastery | Beast Mastery Turret (wowsims.com) | n/a |
+| Hunter | Marksmanship | Marksmanship Turret (wowsims.com) | n/a |
 | Hunter | Survival | Survival Turret (wowsims.com) | Survival (wowsims.com), Survival Melee (wowsims.com) |
 | Mage | Arcane | Arcane (wowsims.com) | n/a |
 | Mage | Fire | Fire (wowsims.com) | Frostfire (wowsims.com) |
@@ -51,7 +51,7 @@ Notes on the table:
 - A specialization is one talent tree. Feral Combat has two: Feral and Guardian.
 - "None: no priorities on Forever" marks a healing specialization. Hekili Forever recommends nothing while it is active, and its page under **Priorities** says so.
 - Some other built-in priorities are picked automatically from your talents; [Choosing a priority](Choosing-A-Priority) explains when. Any of them can be chosen by hand.
-- The Hunter Turret priorities stand and shoot, with no melee. Survival Melee fights in melee with two weapons. The other Hunter priorities weave melee strikes in between shots.
+- The Hunter Turret priorities stand and shoot, with no melee. Survival Melee fights in melee with two weapons. Survival (wowsims.com) weaves melee strikes in between shots.
 
 ## See also
 

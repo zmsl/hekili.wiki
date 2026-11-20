@@ -56,11 +56,6 @@ The table below lists every field, shown for the Warrior's Arms priority: list n
 | Action Lists | Potion | choice | In some cases | Default | n/a |
 | Action Lists | Seconds | text | In some cases | n/a | n/a |
 | Action Lists | Window Name | choice | In some cases | n/a | Specify the rotation window to open or close. |
-| Action Lists | Caption | text | In some cases | n/a | Captions are very short descriptions that can appear on the icon of a recommended ability. |
-| Action Lists | Label | text | In some cases | n/a | Text shown on the recommendation while the Label Condition (if any) holds, e.g. a downranking note. |
-| Action Lists | Label Condition | text | In some cases | n/a | If entered, the Label shows only while this is true. |
-| Action Lists | Icon | text | In some cases | n/a | A texture file ID or path to show on the recommendation in place of the ability's icon while the Icon Condition (if any) holds. |
-| Action Lists | Icon Condition | text | In some cases | n/a | If entered, the Icon shows only while this is true. |
 | Action Lists | Description | text | Yes | n/a | This allows you to provide text that explains this entry, which will show when you Pause and mouseover the ability to see why this entry was recommended. |
 | Action Lists | Variable Name | text | In some cases | n/a | Specify a name for this variable. |
 | Action Lists | Operation | choice | In some cases | 14 choices | n/a |
@@ -70,6 +65,11 @@ The table below lists every field, shown for the Warrior's Arms priority: list n
 | Action Lists | Conditions | text | Yes | n/a | Specify Conditions that must be met for this action to be recommended or used in generating recommendations. |
 | Action Lists | Value | text | In some cases | n/a | Provide the value to store (or calculate) when this variable is invoked. |
 | Action Lists | Value when Conditions are Not Met | text | In some cases | n/a | Provide the value to store (or calculate) if Conditions are not met. |
+| Action Lists | Caption | text | In some cases | n/a | Captions are very short descriptions that can appear on the icon of a recommended ability. |
+| Action Lists | Label | text | In some cases | n/a | Text shown on the recommendation while the Label Condition (if any) holds, e.g. a downranking note. |
+| Action Lists | Label Condition | text | In some cases | n/a | If entered, the Label shows only while this is true. |
+| Action Lists | Icon | text | In some cases | n/a | A texture file ID or path to show on the recommendation in place of the ability's icon while the Icon Condition (if any) holds. |
+| Action Lists | Icon Condition | text | In some cases | n/a | If entered, the Icon shows only while this is true. |
 | Action Lists | Cycle Targets | toggle | In some cases | n/a | If checked, the addon will check each available target and show whether to switch targets. |
 | Action Lists | Max Cycle Targets | text | In some cases | n/a | If cycle targets is checked, the addon will check up to the specified number of targets. |
 | Action Lists | Check Movement | toggle | In some cases | n/a | If checked, this entry can only be recommended when your character movement matches the setting. |
@@ -95,6 +95,7 @@ Each **Action Lists** field stores one line option. [APL line options](APL-Line-
 - Choose the list in **Action List** and the line in **Entry**. A new list is added with **Add List** and a new line with **Create New Entry**.
 - A change to a field takes effect at once, without an import. The **Conditions** box keeps the text exactly as typed, so the importer's conversions do not apply there ([Line edge cases](APL-Syntax-Reference#line-edge-cases)).
 - **Enabled** switches one line off without deleting it.
+- An entry's fields come in this order: the action and its parameters, a **Condition** section (**Description**, then the variable fields on a `variable` line, the pooling fields on a `pool_resource` line, **Conditions**, and the variable's **Value** fields), then a **Display** section (**Caption**, **Label**, **Label Condition**, **Icon**, **Icon Condition**), then the modifiers.
 
 ### Importing text
 

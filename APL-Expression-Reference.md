@@ -58,11 +58,11 @@ When a comparison asks a resource to reach a value, as in `energy.lo>=60` or `60
 |---|---|---|---|---|
 | `fight_remains` | seconds | Time until the longest-lived enemy dies | Always 3600 (unknown) | `fight_remains>60` |
 | `target.time_to_die` | seconds | Time until the target dies | Always 3600 (unknown) | `target.time_to_die>12` |
-| `target.time_to_pct_<N>` | seconds | Time until the target falls to N percent health | Always 2520 (unknown) | `target.time_to_pct_20>5` |
+| `target.time_to_pct_<N>` | seconds | Time until the target falls to N percent health | Always 3600 (unknown) | `target.time_to_pct_20>5` |
 <!-- /GENERATED -->
 
 > [!NOTE]
-> **On Forever:** The game hides target health, so every time-to-die value reads as unknown: 3600 seconds, or 2520 for `target.time_to_pct_<N>`. In the Affliction line above, `fight_remains>60` always passes. A line that needs `fight_remains<8` never fires.
+> **On Forever:** The game hides target health, so every time-to-die value reads as unknown: 3600 seconds. In the Affliction line above, `fight_remains>60` always passes. A line that needs `fight_remains<8` never fires.
 
 ### Edge cases
 

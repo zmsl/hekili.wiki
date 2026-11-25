@@ -115,15 +115,50 @@ The table below lists every class setting the shipped class packs register, gene
 <!-- Do not edit: written by `make wiki-build` (tools/wiki/manifest.lua). -->
 | Class | Specializations | Key | Label | Type | Default |
 |---|---|---|---|---|---|
+| Warrior | Arms, Fury, Protection | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Warrior | Arms, Fury, Protection | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
 | Warrior | Arms, Fury | `wowsims_recklessness` | Recklessness (wowsims.com) | toggle | Off |
 | Warrior | Arms | `wowsims_stance_dance` | Stance Dance (wowsims.com) | toggle | Off |
 | Warrior | Arms | `maintain_thunder_clap` | Maintain Thunder Clap | toggle | Off |
 | Warrior | Fury | `wowsims_rend_weave` | Rend Weave (wowsims.com) | toggle | On |
 | Warrior | Protection | `maintain_demoralizing_shout` | Maintain Demoralizing Shout | toggle | Off |
+| Warrior | Protection | `last_stand_health` | Spell 12975: once health is under (%) | slider | 40 |
+| Warrior | Protection | `shield_wall_health` | Spell 871: once health is under (%) | slider | 35 |
+| Warrior | Protection | `stoneform_health` | Spell 20594: once health is under (%) | slider | 50 |
+| Warrior | Protection | `shatter_curse_health` | Spell 1299026: once health is under (%) | slider | 50 |
+| Druid | Balance, Feral, Guardian | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Druid | Balance, Feral, Guardian | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
 | Druid | Balance, Feral, Guardian | `behind` | Always Behind | toggle | Off |
+| Druid | Balance | `barkskin_health` | Spell 22812: once health is under (%) | slider | 50 |
+| Druid | Feral, Guardian | `barkskin_cat_health` | Spell 22812 (Spell 768): once health is under (%) | slider | 50 |
 | Druid | Feral, Guardian | `maintain_demoralizing_roar` | Maintain Demoralizing Roar | toggle | Off |
+| Druid | Feral, Guardian | `barkskin_health` | Spell 22812 (Spell 5487): once health is under (%) | slider | 60 |
+| Druid | Feral, Guardian | `frenzied_regeneration_health` | Spell 22842: once health is under (%) | slider | 25 |
+| Rogue | Assassination, Combat, Subtlety | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Rogue | Assassination, Combat, Subtlety | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
+| Rogue | Assassination, Combat, Subtlety | `evasion_health` | Spell 5277: once health is under (%) | slider | 50 |
+| Paladin | Protection, Retribution | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Paladin | Protection, Retribution | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
+| Paladin | Protection, Retribution | `divine_shield_health` | Spell 642: once health is under (%) | slider | 20 |
+| Paladin | Protection, Retribution | `lay_on_hands_health` | Spell 633: once health is under (%) | slider | 15 |
+| Paladin | Protection | `stoneform_health` | Spell 20594: once health is under (%) | slider | 50 |
+| Shaman | Elemental, Enhancement | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Shaman | Elemental, Enhancement | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
+| Hunter | Beast Mastery, Marksmanship, Survival | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Hunter | Beast Mastery, Marksmanship, Survival | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
+| Hunter | Beast Mastery, Marksmanship, Survival | `deterrence_health` | Spell 19263: once health is under (%) | slider | 35 |
+| Mage | Arcane, Fire, Frost | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Mage | Arcane, Fire, Frost | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
+| Mage | Arcane, Fire, Frost | `ice_block_health` | Spell 11958: once health is under (%) | slider | 15 |
+| Priest | Discipline, Shadow | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Priest | Discipline, Shadow | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
+| Priest | Discipline, Shadow | `power_word_shield_health` | Spell 17: once health is under (%) | slider | 50 |
+| Priest | Discipline, Shadow | `desperate_prayer_health` | Spell 13908: once health is under (%) | slider | 40 |
 | Priest | Shadow | `prefer_starshards` | Prefer Starshards | toggle | Off |
+| Warlock | Affliction, Demonology, Destruction | `healthstone_health` | Healthstone: once health is under (%) | slider | 30 |
+| Warlock | Affliction, Demonology, Destruction | `healing_potion_health` | Healing Potion: once health is under (%) | slider | 25 |
 | Warlock | Affliction, Demonology, Destruction | `assigned_curse` | Assigned Curse | choice | Curse of the Elements |
+| Warlock | Affliction, Demonology, Destruction | `death_coil_defensive_health` | Spell 6789: once health is under (%) | slider | 35 |
 <!-- /GENERATED -->
 
 The [Specializations reference](Specializations-Reference) lists the same settings for players, with their descriptions.

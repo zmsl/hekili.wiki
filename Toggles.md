@@ -25,7 +25,7 @@ The toggle names that `/hekili set` accepts are `cooldowns` (also `cd` or `cds`)
 
 Some toggles have their own options:
 
-- The "Show in Separate ... Display" box of **Major Cooldowns**, **Interrupts** and **Defensives** moves the abilities of that toggle out of the **Primary** display and into the **Cooldowns**, **Interrupts** or **Defensives** display. Those displays show something only while this option is on.
+- The "Show in Separate ... Display" box of **Major Cooldowns**, **Interrupts** and **Defensives** moves the abilities of that toggle out of the **Primary** display and into the **Cooldowns**, **Interrupts** or **Defensives** display. Those displays show something only while this option is on. It is on by default for **Interrupts** and **Defensives**, so a defensive or an interrupt never takes the **Primary** display's place; turn it off to show them there.
 - The "Active During Bloodlust" and "Active During Power Infusion" boxes treat **Major Cooldowns** as on while that effect is up, even when the toggle is off.
 - **Auto-Enable when Major Cooldowns Active**, under **Minor Cooldowns** and **Potions**, lets those abilities be recommended whenever **Major Cooldowns** is on.
 - **Interrupt Timing** sets how late in an enemy's cast an interrupt is recommended: by default, when 0.25 seconds or less of the cast remain.
@@ -51,11 +51,11 @@ The table below lists every option on the **Toggles** page, with its default.
 | Damage Cooldowns | Auto-Enable when Major Cooldowns Active | toggle | Off | If checked, when Major Cooldowns are enabled (or auto-enabled), your Potions may be recommended even if the toggle itself is not checked. |
 | Interrupts and Defensives | Interrupts | keybind | ALT-SHIFT-I | Set a key to toggle recommendations of Interrupts (or utility abilities) on or off. |
 | Interrupts and Defensives | Enable Interrupts | toggle | On | If checked, abilities that require the Interrupts toggle can be recommended |
-| Interrupts and Defensives | Show in Separate Interrupts Display | toggle | Off | If checked, abilities that require the Interrupts toggle will be shown separately in your Interrupts display. |
+| Interrupts and Defensives | Show in Separate Interrupts Display | toggle | On | If checked, abilities that require the Interrupts toggle will be shown separately in your Interrupts display. |
 | Interrupts and Defensives | Interrupt Timing | slider | 0.25 | By default, interrupts are recommended when an enemy's cast has 0.25 seconds (or less) remaining. |
 | Interrupts and Defensives | Defensives | keybind | ALT-SHIFT-T | Set a key to toggle recommendations of Defensives on or off. |
 | Interrupts and Defensives | Enable Defensives | toggle | On | If checked, abilities that require the Defensives toggle can be recommended. |
-| Interrupts and Defensives | Show in Separate Defensives Display | toggle | Off | If checked, defensive/mitigation abilities will be shown separately in your Defensives display. |
+| Interrupts and Defensives | Show in Separate Defensives Display | toggle | On | If checked, defensive/mitigation abilities will be shown separately in your Defensives display. |
 | Movement | Movement | keybind | n/a | Set a key to toggle Movement on or off. |
 | Movement | Enable Movement | toggle | On | If checked, a priority that moves to reach its next ability shows that ability while you are out of range, tinted as out of range. |
 | Display Control | Display Mode | keybind | ALT-SHIFT-N | Pressing this binding will cycle your Display Mode through the options checked below. |

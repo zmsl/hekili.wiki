@@ -26,7 +26,7 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterAura` | `aura, data` | class, shared, race | Shared |
 | `RegisterAuras` | `auras` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterCombatLogEvent` | `func` | class | n/a |
-| `RegisterCostMod` | `def` | class, shared, race | Shared, Druid, Rogue, Shaman, Hunter, Mage, Priest |
+| `RegisterCostMod` | `def` | class, shared, race | Shared, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterCycle` | `func` | class | n/a |
 | `RegisterEvent` | `event, func` | class | Warrior, Shaman, Hunter |
 | `RegisterGcdMod` | `def` | class | Druid |
@@ -54,13 +54,14 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterSelector` | `key, target, condition` | class | Druid, Paladin, Mage, Warlock |
 | `RegisterSetBonus` | `key, spellID` | class | Druid, Paladin, Hunter, Warlock |
 | `RegisterSetBonuses` | `...` | class | n/a |
-| `RegisterSetting` | `key, value, option, ...` | class | Warrior, Druid, Priest, Warlock |
+| `RegisterSetting` | `key, value, option, ...` | class, shared | Shared, Warrior, Druid, Rogue, Paladin, Hunter, Mage, Priest, Warlock |
 | `RegisterStateExpr` | `key, func` | class, shared | Shared, Warrior, Druid, Paladin, Shaman, Hunter, Warlock |
 | `RegisterStateFunction` | `key, func` | class | Warrior, Druid |
 | `RegisterStateTable` | `key, data` | class | Rogue |
 | `RegisterTalents` | `talents` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterTotem` | `token, id, ...` | class | n/a |
 | `RegisterTotems` | `totems` | class | Shaman |
+| `RegisterTtdLines` | `def` | shared | Shared |
 | `RegisterUnitEvent` | `event, unit1, unit2, func` | class | n/a |
 | `RegisterVariable` | `key, func` | class | n/a |
 | `RegisterWindow` | `name, data` | class | Rogue, Paladin, Hunter |

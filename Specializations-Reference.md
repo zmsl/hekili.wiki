@@ -16,7 +16,9 @@ The **specializations reference** lists every option on a specialization's page 
 
 Shown for one specialization; every specialization has the same options, with its own name in place of *your specialization*. The sections are:
 
-- **Specialization Settings**: the priority in use (**Priority**), the button that makes this specialization the active one, the potion to recommend, the class's own settings and the switch that turns recommendations off for this specialization.
+- **Specialization Settings**: the priority in use (**Priority**), the box that makes this specialization the active one, the potion to recommend, the class's own settings and the box that turns recommendations off for this specialization.
+  The settings are laid out in cards: Consumables (the potion, and the health at which a Healthstone or a Healing Potion is recommended) first, then the specialization's own (*your specialization* Preferences), then a card for each group of the class's settings (on Feral, the Bear Form settings). The cards fill the window: two columns when the settings fit side by side, one when the window is narrow, a setting's name above its slider when even that is too narrow. A gold dot after a setting's name marks a value changed from its default, which it names; every setting's tooltip names its default, and each card's reset icon (in its title row) puts that card's settings back to their defaults. The page opens with a header band across its full width, darker than the cards. On its left are the specialization's icon and name, then **Active** (ticked and greyed out while this specialization is the one Hekili recommends for: you switch from another specialization's page; otherwise an empty box: tick it to switch to this one) and a Disable box (no recommendations while this specialization is active). On its right are **Priority**, the drop-down with the magnifier that opens the priority, and Settings, the **Show advanced settings** check box (shows each card's advanced settings, in orange, below a line, and the cards that hold only advanced settings, such as Feral's Rip and Ferocious Bite Timing; greyed out while the specialization has none; saved per profile). With **Priority** set to (none) on a specialization without priority tabs, the settings each priority keeps for itself are greyed out, and their tooltip says to select a priority (with tabs, each tab names its priority and stays editable); the potion and the health thresholds stay available.
+  A specialization with two or more priorities, where at least one of them reads a setting of its own, gets a row of priority tabs under the shared cards (Consumables and the health thresholds, which every priority of the specialization shares). Today that is Survival, Retribution, Affliction and Demonology, and any specialization you add a custom or imported priority to, when its priorities have settings of their own. Each tab shows the cards of that priority's own settings, with that priority's defaults; only the settings its lines read are shown. A change on a tab applies to that priority only. A tab does not change the priority Hekili uses: **Priority** in the header does. The tab of the priority in use has a gold dot, and the page opens on it. A tab you pick stays picked while the game runs, until you change **Priority**. A tab whose priority reads no settings of its own says so. On a narrow window the tabs wrap onto more rows. **Show advanced settings** covers every tab.
 - **Targeting**: how enemies are counted ([How targets are counted](How-Targets-Are-Counted), [Setting up target counting](Setting-Up-Target-Counting)).
 - **Performance**: **Frame Budget**, the share of each frame that working out recommendations may use, and **Forecast window (s)**, how far ahead the **Primary** and **AOE** displays look for the next ability that can be afforded. Raise the forecast window if the queue stays empty while a resource builds up. Both are saved once per profile: a change on one specialization's page applies to every specialization.
 
@@ -24,10 +26,6 @@ Shown for one specialization; every specialization has the same options, with it
 <!-- Do not edit: written by `make wiki-build` (tools/wiki/manifest.lua). -->
 | Section | Option | Type | Shown by default | Default | Values | Description |
 |---|---|---|---|---|---|---|
-| Specialization Settings | Priority | choice | Yes | Set per specialization | The specialization's own | The addon will use the selected package when making its priority recommendations. |
-| Specialization Settings | Activate *your specialization* | button | In some cases | n/a | n/a | Recommend for *your specialization* from now on. |
-| Specialization Settings | Potion | choice | Yes | Set per specialization | The specialization's own | Unless otherwise specified in the priority, the selected potion will be recommended. |
-| Specialization Settings | Disable *your specialization* | toggle | Yes | Off | n/a | No recommendations while this specialization is active. |
 | Targeting | Your Target | toggle | Yes | On | n/a | Your actual target is always counted as an enemy, even if you do not have a target. |
 | Targeting | Count Nameplates Near You | toggle | Yes | On | n/a | If checked, enemy nameplates within the specified radius of your character will be counted as enemy targets. |
 | Targeting > Nameplate Detection | Enemy Range Radius | slider | In some cases | Set per specialization | 0 to 100, step 1 | If Count Nameplates is enabled, enemies within this range will be included in target counts. |
@@ -50,7 +48,7 @@ n/a: no fixed default (a keybind not set, or a value that follows the game or an
 Notes on the table:
 
 - **Count Targets Near Your Pet** appears only for classes that have a pet ability it can use.
-- **Filter by Time-to-Die** is not listed: it is always hidden on Forever, because only the current target's time to die is estimated, so the time until another enemy dies is unknown.
+- **Filter by Time-to-Die** is not listed: it is always hidden on Forever, at 6 seconds by default ([How targets are counted](How-Targets-Are-Counted)).
 - The **Nameplate Detection** options appear only while **Count Nameplates Near You** is checked, and **Enemy Range Radius** only once **Show Enemy Nameplates** and **Show All Nameplates** are both on. Those two settings follow the game's own nameplate settings and disappear once both are on, so they have no default here. The default of **Enemy Range Radius** is set per specialization: [Default radius by specialization](Setting-Up-Target-Counting#default-radius-by-specialization) lists it.
 - A specialization with no priorities on Forever shows a notice in place of these options.
 
@@ -64,50 +62,114 @@ The settings in the table below appear on **Specialization Settings** for the sp
 <!-- Do not edit: written by `make wiki-build` (tools/wiki/manifest.lua). -->
 | Class | Specializations | Setting | Type | Default | Description |
 |---|---|---|---|---|---|
-| Warrior | Arms, Fury, Protection | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Warrior | Arms, Fury, Protection | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Warrior | Arms, Fury | Recklessness (wowsims.com) | toggle | Off | The wowsims.com priority's Recklessness ON/OFF switch (its default in wowsims's own APL). |
-| Warrior | Arms | Stance Dance (wowsims.com) | toggle | Off | The wowsims.com priority's Stance Dance ON/OFF switch (its default in wowsims's own APL). |
+| Warrior | Arms, Fury, Protection | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Warrior | Arms, Fury, Protection | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Warrior | Arms, Fury | Sunder Armor | choice | Help | None: never uses Sunder Armor. |
+| Warrior | Arms, Fury | Use Recklessness | toggle | Off | Recommends Recklessness when another use still fits in the fight or the fight is about to end, and lines your racial and trinket cooldowns up with it. |
+| Warrior | Arms | Stance Dance | toggle | On | Fights from Battle Stance. |
 | Warrior | Arms | Maintain Thunder Clap | toggle | Off | Keep Thunder Clap's slow on the target, recasting it only when it is missing (that includes the levels before Mortal Strike). |
-| Warrior | Fury | Rend Weave (wowsims.com) | toggle | On | The wowsims.com priority's Rend Weave ON/OFF switch (its default in wowsims's own APL). |
+| Warrior | Arms, Fury, Protection | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
+| Warrior | Arms, Fury, Protection | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
+| Warrior | Fury | Overpower Weaving | toggle | On | Swaps to Battle Stance for Overpower when it becomes usable, then back to Berserker Stance. |
+| Warrior | Fury | Rend Weave | toggle | On | Swaps to Battle Stance to keep Rend on a single target outside Execute range, then back to Berserker Stance. |
+| Warrior | Protection | Execute Swap | toggle | Off | Below 20% target health, swaps to Berserker Stance for Execute. |
+| Warrior | Protection | Use Recklessness | toggle | Off | Recommends Recklessness below 20% target health, in Berserker Stance (turn on Execute Swap). |
 | Warrior | Protection | Maintain Demoralizing Shout | toggle | Off | Keep Demoralizing Shout on the target, as a raid tank does. |
-| Warrior | Protection | Spell 12975: once health is under (%) | slider | 40 | The priority shows Spell 12975 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Warrior | Protection | Spell 871: once health is under (%) | slider | 35 | The priority shows Spell 871 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Warrior | Protection | Spell 20594: once health is under (%) | slider | 50 | The priority shows Spell 20594 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Warrior | Protection | Spell 1299026: once health is under (%) | slider | 50 | The priority shows Spell 1299026 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Druid | Balance, Feral, Guardian | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Druid | Balance, Feral, Guardian | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Druid | Balance, Feral, Guardian | Always Behind | toggle | Off | Hekili assumes you are always behind the target. |
-| Druid | Balance | Spell 22812: once health is under (%) | slider | 50 | The priority shows Spell 22812 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Druid | Feral, Guardian | Spell 22812 (Spell 768): once health is under (%) | slider | 50 | The priority shows Spell 22812 (Spell 768) in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
+| Warrior | Protection | Last Stand Threshold | slider | 40 | Recommend Last Stand in the Defensives display when your health falls below this percent. |
+| Warrior | Protection | Shield Wall Threshold | slider | 35 | Recommend Shield Wall in the Defensives display when your health falls below this percent. |
+| Druid | Balance, Feral, Guardian | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Druid | Balance, Feral, Guardian | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Druid | Balance | Barkskin Threshold | slider | 50 | Recommend Barkskin in the Defensives display when your health falls below this percent. |
+| Druid | Feral, Guardian | Always Behind | toggle | Off | Hekili assumes you are always behind the target. |
+| Druid | Feral, Guardian | Bleed-Immune Target | toggle | Off | Hekili treats your target as immune to bleeds: no Rip, Rake or Lacerate, and Ferocious Bite or Swipe instead. |
+| Druid | Feral, Guardian | Barkskin Threshold (Cat Form) | slider | 50 | Recommend Barkskin in the Defensives display when your health falls below this percent while in Cat Form. |
+| Druid | Feral, Guardian | Rip Combo Points | slider | 4 | The combo points Rip is applied with. |
+| Druid | Feral, Guardian | Preferred Rip Combo Points | slider | 5 | The combo points Rip waits for while one more builder still leaves energy for it, unless you have 2 points in Blood Frenzy without Shifting Power. |
+| Druid | Feral, Guardian | Rip Minimum Time to Die | slider | 8 | No new Rip once the target has less than this left to live; below it, the fight-end Ferocious Bite is used instead. |
+| Druid | Feral, Guardian | Rake Minimum Time to Die | slider | 3 | No new Rake once the target has less than this left to live. |
+| Druid | Feral, Guardian | Ferocious Bite Minimum Combo Points | slider | 5 | The combo points Ferocious Bite needs without Blood Frenzy. |
+| Druid | Feral, Guardian | Ferocious Bite Combo Points (Frenzy) | slider | 4 | The combo points Ferocious Bite needs with Blood Frenzy. |
+| Druid | Feral, Guardian | Ferocious Bite Minimum Rip Time | slider | 4 | The time Rip must have left on the target before a Ferocious Bite, without Blood Frenzy. |
+| Druid | Feral, Guardian | Ferocious Bite Rip Time (Frenzy) | slider | 4 | The time Rip must have left on the target before a Ferocious Bite, with Blood Frenzy. |
+| Druid | Feral, Guardian | Ferocious Bite Fight-End Combo Points | slider | 5 | The combo points of the last Ferocious Bite before the target dies. |
+| Druid | Feral, Guardian | Bleed-Immune Ferocious Bite Combo Points | slider | 5 | With Bleed-Immune Target on, the combo points Ferocious Bite is used at; builders stop there. |
+| Druid | Feral, Guardian | Ferocious Bite Energy | slider | 75 | The energy pooled before a Ferocious Bite. |
+| Druid | Feral, Guardian | Ferocious Bite Energy (Frenzy 1) | slider | 85 | The energy pooled before a Ferocious Bite with 1 point in Blood Frenzy. |
+| Druid | Feral, Guardian | Ferocious Bite Energy (Frenzy 2) | slider | 65 | The energy pooled before a Ferocious Bite with 2 points in Blood Frenzy. |
+| Druid | Feral, Guardian | Ferocious Bite Reduced Energy | slider | 60 | The lower energy pooled before a Ferocious Bite at 5 combo points. |
+| Druid | Feral, Guardian | Ferocious Bite Clearcasting Energy | slider | 45 | The energy pooled before a Ferocious Bite while Clearcasting is up. |
+| Druid | Feral, Guardian | Bleed-Immune Ferocious Bite Energy | slider | 95 | With Bleed-Immune Target on, the energy pooled before a Ferocious Bite. |
+| Druid | Feral, Guardian | Builder Energy | slider | 60 | The energy at which a builder that costs energy is used once combo points are pooled. |
+| Druid | Feral, Guardian | Builder Energy (Cheap Claw) | slider | 65 | The builder energy instead while Reduced Claw and Rake Cost is up, in a build with Shifting Power and neither Blood Frenzy nor Shredding Attacks. |
+| Druid | Feral, Guardian | Builder Energy (Fast Cooldown) | slider | 70 | The builder energy instead while the cooldown of Shifting Power is under 8 seconds (the 272427), in a build with neither Blood Frenzy nor Shredding Attacks, outside a short fight. |
+| Druid | Feral, Guardian | Pooling Combo Points | slider | 4 | Below these combo points a builder is used whatever your energy; from them on it waits for the builder energy. |
+| Druid | Feral | Minimum Rip Time | slider | 2 | In a short fight with Claw, the time Rip must have left on the target before a Ferocious Bite. |
+| Druid | Feral | Length Limit | slider | 60 | A fight this long or shorter counts as a short fight. |
+| Druid | Feral, Guardian | Shifting Power Energy | slider | 53 | Shifting Power is used at or below this energy. |
+| Druid | Feral, Guardian | Shifting Power Energy (Fast Cooldown) | slider | 48 | Shifting Power is used at or below this energy instead while its cooldown is under 8 seconds (the 272427), in a build with neither Blood Frenzy nor Shredding Attacks, outside a short fight. |
+| Druid | Feral, Guardian | Innervate Mana Threshold | slider | 1400 | Innervate is used below this mana. |
+| Druid | Feral, Guardian | Innervate Minimum Fight Time | slider | 15 | Innervate is used only while the fight has at least this long left. |
+| Druid | Feral, Guardian | Bleed-Immune Swipe Rage | slider | 30 | With Bleed-Immune Target on, the rage Swipe needs. |
 | Druid | Feral, Guardian | Maintain Demoralizing Roar | toggle | Off | Keep Demoralizing Roar on the target, as a raid tank does, and recast it only when it is missing (that includes the levels before Lacerate). |
-| Druid | Feral, Guardian | Spell 22812 (Spell 5487): once health is under (%) | slider | 60 | The priority shows Spell 22812 (Spell 5487) in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Druid | Feral, Guardian | Spell 22842: once health is under (%) | slider | 25 | The priority shows Spell 22842 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Rogue | Assassination, Combat, Subtlety | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Rogue | Assassination, Combat, Subtlety | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Rogue | Assassination, Combat, Subtlety | Spell 5277: once health is under (%) | slider | 50 | The priority shows Spell 5277 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Paladin | Protection, Retribution | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Paladin | Protection, Retribution | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Paladin | Protection, Retribution | Spell 642: once health is under (%) | slider | 20 | The priority shows Spell 642 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Paladin | Protection, Retribution | Spell 633: once health is under (%) | slider | 15 | The priority shows Spell 633 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Paladin | Protection | Spell 20594: once health is under (%) | slider | 50 | The priority shows Spell 20594 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Shaman | Elemental, Enhancement | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Shaman | Elemental, Enhancement | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Hunter | Beast Mastery, Marksmanship, Survival | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Hunter | Beast Mastery, Marksmanship, Survival | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Hunter | Beast Mastery, Marksmanship, Survival | Spell 19263: once health is under (%) | slider | 35 | The priority shows Spell 19263 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Mage | Arcane, Fire, Frost | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Mage | Arcane, Fire, Frost | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Mage | Arcane, Fire, Frost | Spell 11958: once health is under (%) | slider | 15 | The priority shows Spell 11958 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Priest | Discipline, Shadow | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Priest | Discipline, Shadow | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Priest | Discipline, Shadow | Spell 17: once health is under (%) | slider | 50 | The priority shows Spell 17 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Priest | Discipline, Shadow | Spell 13908: once health is under (%) | slider | 40 | The priority shows Spell 13908 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
+| Druid | Feral, Guardian | Barkskin Threshold (Bear Form) | slider | 60 | Recommend Barkskin in the Defensives display when your health falls below this percent while in Bear Form. |
+| Druid | Feral, Guardian | Frenzied Regeneration Threshold | slider | 28 | Recommend Frenzied Regeneration in the Defensives display when your health falls below this percent. |
+| Druid | Guardian | Short Fight Rip Time | slider | 2 | In a short fight with Claw, the time Rip must have left on the target before a Ferocious Bite. |
+| Druid | Guardian | Short Fight Length | slider | 60 | A fight this long or shorter counts as a short fight. |
+| Rogue | Assassination, Combat, Subtlety | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Rogue | Assassination, Combat, Subtlety | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Rogue | Assassination, Combat, Subtlety | Evasion Threshold | slider | 50 | Recommend Evasion in the Defensives display when your health falls below this percent. |
+| Rogue | Assassination, Combat, Subtlety | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
+| Rogue | Assassination, Combat, Subtlety | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
+| Rogue | Assassination, Combat, Subtlety | Use Backstab | toggle | Off | Builds combo points with Backstab, keeps Hemorrhage on the target and spends 4 combo points on Eviscerate, for a dagger in your main hand. |
+| Rogue | Assassination, Combat, Subtlety | Use Expose Armor | toggle | Off | Keeps Expose Armor on the target and holds your other finishers while it needs refreshing, for when your raid assigns it to you. |
+| Rogue | Assassination, Combat, Subtlety | Start in Stealth | toggle | Off | Recommends Stealth before the pull. |
+| Rogue | Assassination, Combat, Subtlety | Use Ambush Opener | toggle | Off | Opens the fight with Ambush when you start in Stealth. |
+| Rogue | Assassination, Combat, Subtlety | Use Vanish for Damage | toggle | On | Recommends Vanish during the fight for its damage, then Ambush from the Stealth it gives with Improved Ambush; without it, Garrote only if its effect is not already on the target. |
+| Rogue | Assassination, Combat, Subtlety | Prioritise Slice and Dice | toggle | Off | Refreshes Slice and Dice before your damage finishers. |
+| Paladin | Protection, Retribution | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Paladin | Protection, Retribution | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Paladin | Protection, Retribution | Divine Shield Threshold | slider | 20 | Recommend Divine Shield in the Defensives display when your health falls below this percent. |
+| Paladin | Protection, Retribution | Divine Protection Threshold | slider | 20 | Recommend Divine Protection in the Defensives display when your health falls below this percent. |
+| Paladin | Protection, Retribution | Lay on Hands Threshold | slider | 15 | Recommend Lay on Hands in the Defensives display when your health falls below this percent. |
+| Paladin | Protection, Retribution | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
+| Paladin | Retribution | Delay Major Cooldowns | slider | 0 | Holds your major cooldowns until this many seconds into the fight. |
+| Paladin | Retribution | Assigned Judgement | choice | None | The Judgement your raid assigned you: its seal is cast before the pull and judged on your way in, then you switch to your own seals. |
+| Paladin | Retribution | Assigned Aura | choice | Retribution Aura | The aura you turn on before the pull. |
+| Paladin | Retribution | Seal | choice | Both | Which seal you keep up. |
+| Shaman | Elemental, Enhancement | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Shaman | Elemental, Enhancement | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Shaman | Elemental, Enhancement | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
+| Shaman | Elemental, Enhancement | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Deterrence Threshold | slider | 35 | Recommend Deterrence in the Defensives display when your health falls below this percent. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Use Multi-Shot | toggle | Off | Recommends Multi-Shot in the rotation. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Use Aimed Shot | toggle | On | Recommends Aimed Shot in the rotation. |
+| Hunter | Beast Mastery | Use Summon Hawk | toggle | On | Recommends Summon Hawk in the rotation. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Use Arcane Shot | toggle | On | Recommends Arcane Shot in the rotation. |
+| Hunter | Marksmanship, Survival | Use Sniper Shot | toggle | On | Recommends Sniper Shot before the pull and in the rotation. |
+| Hunter | Marksmanship, Survival | Use Summon Hawk | toggle | Off | Recommends Summon Hawk in the rotation. |
+| Hunter | Survival | Rapid Fire at the Pull | toggle | Off | Opens the fight with Rapid Fire; off, Rapid Fire waits 5 seconds into the fight. |
+| Mage | Arcane, Fire, Frost | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Mage | Arcane, Fire, Frost | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Mage | Arcane, Fire, Frost | Ice Block Threshold | slider | 15 | Recommend Ice Block in the Defensives display when your health falls below this percent. |
+| Mage | Arcane, Fire, Frost | Ice Barrier Threshold | slider | 60 | Recommend Ice Barrier in the Defensives display when your health falls below this percent. |
+| Mage | Arcane, Fire, Frost | Mana Shield Threshold | slider | 35 | Recommend Mana Shield in the Defensives display when your health falls below this percent. |
+| Mage | Arcane, Fire, Frost | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
+| Priest | Shadow | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Priest | Shadow | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Prefer Starshards | toggle | Off | Shadow only, and only when you know Starshards (the Night Elf racial). |
-| Warlock | Affliction, Demonology, Destruction | Healthstone: once health is under (%) | slider | 30 | The priority shows Healthstone in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
-| Warlock | Affliction, Demonology, Destruction | Healing Potion: once health is under (%) | slider | 25 | The priority shows Healing Potion in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
+| Priest | Shadow | Power Word: Shield Threshold | slider | 50 | Recommend Power Word: Shield in the Defensives display when your health falls below this percent. |
+| Priest | Shadow | Desperate Prayer Threshold | slider | 40 | Recommend Desperate Prayer in the Defensives display when your health falls below this percent. |
+| Priest | Shadow | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
+| Warlock | Affliction, Demonology, Destruction | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
+| Warlock | Affliction, Demonology, Destruction | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
 | Warlock | Affliction, Demonology, Destruction | Assigned Curse | choice | Curse of the Elements | The curse the wowsims.com priority keeps on the target (wowsims's Curses option). |
-| Warlock | Affliction, Demonology, Destruction | Spell 6789: once health is under (%) | slider | 35 | The priority shows Spell 6789 in the Defensives display once your health is under this percentage (Hekili reads it in 1% steps), and only while Hekili can read your health in combat. |
+| Warlock | Affliction, Demonology, Destruction | Death Coil Threshold | slider | 35 | Recommend Death Coil in the Defensives display when your health falls below this percent. |
+| Warlock | Affliction, Demonology, Destruction | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
+| Warlock | Affliction | Bane of Doom Minimum Time to Die | slider | 60 | Bane of Doom is cast only on a target with at least this long left to live. |
 
 n/a: no description.
 <!-- /GENERATED -->

@@ -22,7 +22,8 @@ An option written `=1` is on; `=0` or leaving it out is off. Options that hold a
 | `icon_if` | Condition | When the icon override shows | **Icon Condition** |
 | `cycle_targets` | 1 | Checks the other enemies and shows a target swap when the line suits another target better ([Target swaps](#target-swaps)) | **Cycle Targets** |
 | `max_cycle_targets` | Number | The most targets `cycle_targets` checks | **Max Cycle Targets** |
-| `other_target` | 1 | The line is for another enemy only, never the current target | none |
+| `other_target` | 1 | The line is for another enemy only, never the current target: it is shown only while another counted enemy lacks the ability's debuff | none |
+| `cycle_aura` | Aura key | The swap is keyed on this aura instead of the ability's own (the default): a line with `other_target=1` is shown only while the current target carries the aura and another counted enemy lacks it | none |
 | `buff_name` | Aura key | The aura `cancel_buff` removes | **Buff Name** |
 | `sec` | Seconds, or an expression | How long a `wait` line waits (0.5 when not given) | **Seconds** |
 | `for_next` | 1 | `pool_resource` delays the walk for the next line ([Pooling](#pooling)) | Pool for Next Entry (*ability*) |
@@ -64,10 +65,10 @@ actions+=/rip,focus=2,if=((!action.cat_form.known|buff.cat_form.up)&...
 
 ### Pooling
 
-`pool_resource` has two forms. Only one works.
+`pool_resource` has two forms.
 
-- `pool_resource,for_next=1[,extra_amount=<n>]` works. When the next line's ability is known, usable and off cooldown but its resource is short, the walk moves its clock forward until the low end of the resource covers the cost plus `extra_amount`, and continues only if the next line's condition holds at that time. When the resource is already there, or the wait would pass the current choice, the line does nothing.
-- `pool_resource,wait=<seconds>` and `pool_resource` without `for_next=1` are accepted and do nothing.
+- `pool_resource,for_next=1[,extra_amount=<n>]`: when the next line's ability is known, usable and off cooldown but its resource is short, the walk moves its clock forward until the low end of the resource covers the cost plus `extra_amount`, and continues only if the next line's condition holds at that time. When the resource is already there, or the wait would pass the current choice, the line does nothing.
+- `pool_resource,if=<condition>` (without `for_next=1`): while the condition is true, no line below it is recommended, in its list and in the lists that called it. The lines below are offered from the first time in the forecast at which the condition is false, so their icon counts down to that time. When the condition stays true through the whole forecast, nothing below it is shown. Lines above it are not affected, and the line never shows an icon of its own. `wait=<seconds>` is kept but has no effect: every update checks the condition again.
 
 > [!WARNING]
 > **Different from retail Hekili:** A priority does not need `pool_resource` to wait for energy, rage or mana. Every line already waits for its own cost in the forecast ([Comparisons that wait](APL-Expression-Reference#comparisons-that-wait)).
@@ -86,7 +87,7 @@ These options are accepted and stored, but nothing in Hekili Forever reads them.
 
 | Option | Editor field | Note |
 |---|---|---|
-| `wait` on `pool_resource` | **Pooling Time** | Pooling for a fixed time is not implemented. |
+| `wait` on `pool_resource` | **Pooling Time** | The entries below wait while the line's condition is true, however long that is ([Pooling](#pooling)). |
 | `strict`, `strict_if` on an ability line | **Test Conditions Immediately**, **Additional Immediate Criteria** | They act only on `call_action_list`, `run_action_list` and `use_items` lines. |
 
 The importer drops SimulationCraft lines for `snapshot_stats`, `flask`, `food` and `augmentation` without a warning.
@@ -95,7 +96,7 @@ The importer drops SimulationCraft lines for `snapshot_stats`, `flask`, `food` a
 
 - **The importer** reads every option above. It warns in the **Import Log** about an unsupported action, a `use_item` it cannot match to an item (the line is switched off), an unknown window name (the line is switched off) and a `focus` that is not a whole number (the option is dropped).
 - **The editor** shows only the fields that apply to the line's action.
-- **A priority source** (`tools/make_pack.lua`) accepts `name`, `buff_name`, `use_off_gcd`, `cycle_targets`, `max_cycle_targets`, `other_target`, `focus`, `label`, `label_if`, `icon`, `icon_if` and `if`, and stops the build on any other option.
+- **A priority source** (`tools/make_pack.lua`) accepts `name`, `buff_name`, `use_off_gcd`, `cycle_targets`, `max_cycle_targets`, `other_target`, `cycle_aura`, `focus`, `label`, `label_if`, `icon`, `icon_if` and `if`, and stops the build on any other option.
 
 ## See also
 

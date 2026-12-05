@@ -31,6 +31,7 @@ The Forever client is a modern game client that hides many combat values from ad
 | Buff and debuff times | Estimated | From the cast and the aura's duration. The game's Cooldown Manager can show some of them ([Cooldown Manager](Cooldown-Manager)). A debuff whose cast finishes after a target change counts on the enemy it was cast at. A missed or dodged instant is noticed from the game's report of the miss, or within about half a second from the Cooldown Manager. |
 | Hits landed on a target | Not available | |
 | Target health | Read | In whole-percent steps, and no lower than 2% while the target lives; unknown for a moment after a target change. When an ability that is usable only at low target health disagrees with the step, the ability's answer wins. If the game offers no reading, full (100) until such an ability becomes usable, then that ability's threshold. |
+| Whether the target is immune to bleeds | Not available | Set by the player: Feral's and Guardian's Bleed-Immune Target setting. |
 | Time until the target dies | Estimated | From how fast its health falls; unknown until there is enough to estimate from. |
 
 ## How a resource is estimated
@@ -47,7 +48,7 @@ An estimate is built in five parts.
 
 A priority line that needs a resource checks the low end of the range. A line that needs 60 energy is shown once Hekili Forever is sure there are at least 60. A recommendation can therefore appear slightly later than the ability becomes usable, but it does not appear while the ability is still unaffordable.
 
-The time until the target dies is an estimate, and it can be well off early in a fight and near its end. The time left in the fight is that estimate with one enemy; with several enemies, or while there is no estimate, the priorities see 3600 seconds (unknown), so lines that wait for the end of the fight do not fire then. Lines that test health follow the whole-percent step, for the target and for the player. If the game offers no reading of the player's health, Hekili Forever treats it as full, and a defensive line based on low health does not fire.
+The time until the target dies is an estimate, and it can be well off early in a fight and near its end. The time left in the fight is that estimate with one enemy and, with several enemies, the longest estimate among the target and up to four other enemies with a nameplate; while any counted enemy has no estimate yet (10 to 25 seconds for an enemy that is not the target), the priorities see 3600 seconds (unknown), so lines that wait for the end of the fight do not fire then. Lines that test health follow the whole-percent step, for the target and for the player. If the game offers no reading of the player's health, Hekili Forever treats it as full, and a defensive line based on low health does not fire.
 
 > [!WARNING]
 > **Different from retail Hekili:** The original Hekili read resources, cooldowns and target health on every update. A custom priority copied from it that tests `target.time_to_die` behaves differently here, and one that tests `health.pct` or `target.health.pct` reads whole-percent steps.

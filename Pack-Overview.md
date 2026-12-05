@@ -28,7 +28,7 @@ A class pack holds:
 - `Hekili_<Class>.toc`, which lists the locale files before the class file.
 - `APLs/`, the priority sources (`<Pack>.simc`) and the priority manifest (`packs.lua`). The TOC does not list them, so the game never loads them, and the packager leaves them out of the release. `make packs` turns them into the `RegisterPack` blocks.
 
-The built-in priorities are generated from wowsims.com and named "&lt;Name&gt; (wowsims.com)", each translated from one of wowsims's own action lists ([Pack wowsims recipes](Pack-wowsims-Recipes)). Each supported spec has at least one, and one of them is its default. The name is not always the spec's: Discipline's is Smite, the Hunter defaults are the Turret priorities, and some specs have two or three ([Supported classes and priorities](Supported-Classes-And-Priorities)).
+The built-in priorities are generated from wowsims.com and named "&lt;Name&gt; (wowsims.com)", each translated from one of wowsims's own action lists ([Pack wowsims recipes](Pack-wowsims-Recipes)). Each supported spec has at least one, and one of them is its default. The name is not always the spec's: the Hunter defaults are the Turret priorities, and some specs have two or three ([Supported classes and priorities](Supported-Classes-And-Priorities)).
 
 `Hekili_Shared` is a content addon too. It holds what every class uses: racial abilities, consumables, items and common auras, and one race file per race under `Races/`. It registers through `Hekili:NewShared` and `Hekili:NewRace` instead of `NewClass`.
 
@@ -66,7 +66,7 @@ The content surface is everything a content addon may use: the registration API,
 ```text
 ## Dependencies: Hekili, Hekili_Shared
 ## LoadOnDemand: 1
-## X-Hekili-ContentAPI: 15
+## X-Hekili-ContentAPI: 18
 ```
 
 The core loads a class pack only when the two numbers are equal. This turns a core and a class pack from different releases into a clear notice ("update the older one") instead of an error in the middle of the class file. `CONTENT_API` and every content TOC change together, and only when the content surface changes: a new `Register*` call, a new ability or aura field the core reads, a new name in a content function's environment. `tests/Forever/content_spec.lua` checks that the TOCs and the constant agree. A class pack's own release changes its `## Version`, not the content API.

@@ -20,6 +20,8 @@ A field declared as a function runs in the simulation with the simulated `state`
 
 The belief reads the declared fields it needs to model a cast (cost, cooldown, charges, GCD, cast time, swing fields) and evaluates `spend`, `cooldown` and `gcdTime` functions in its own context, falling back to a value computed under `state` if one raises. It runs `now`, `onCrit`, `onLand`, `onAvoid` and `now_finish` in its own context. Write those functions with names both contexts have ([Pack environment names](Pack-Environment-Names)).
 
+While the belief prices a cast the client reported, `cast_id` is that cast's own spell ID; everywhere else it is 0. A `spend` that differs by rank reads it, so a lower rank cast on purpose pays its own cost: the Druid's Starfire charges rank 6's mana when rank 6 was cast, and the top known rank's otherwise. The simulation has no `cast_id` of its own; a class that reads it registers a state expression that answers 0 there, as the Druid's does.
+
 `known` is cached for a whole prediction, so it must depend only on the spellbook, talents and gear, never on buffs or time.
 
 ## Identity
@@ -61,6 +63,7 @@ A proc that makes abilities cheaper is a cost modifier (`RegisterCostMod`), not 
 | `channeled` | boolean | The cast is a channel; `cast` is its length |
 | `cooldown` | number or function | The cooldown in seconds |
 | `hasteCD` | boolean | A numeric `cooldown` and `recharge` are multiplied by haste |
+| `cooldownAfter` | string | A player aura the cooldown waits for (the game's "cooldown starts when the effect ends"): while it is up the ability is held, and its cooldown runs from when the aura is spent or runs out, in the forecast and in what Hekili reads |
 | `charges` | number or function | The number of charges; 1 for none |
 | `recharge` | number or function | The time to regain one charge |
 | `gcd` | string or function | `"spell"` (the 1.5 second GCD, shortened by haste), `"totem"` (a fixed 1 second GCD) or `"off"` (no GCD) |

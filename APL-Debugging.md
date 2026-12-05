@@ -39,11 +39,12 @@ An ability that needs a toggle that is off, such as **Major Cooldowns** for a co
    - a condition that fails to compile, with the list and entry number;
    - an unknown talent or an action the specialization does not have;
    - a variable that is read but never set;
+   - a line that reads a window the priority does not declare, such as a copy of a built-in priority made before its windows moved into it: that window reads as closed, so the line may never fire, or fire differently. Copy the built-in priority again;
 3. If the priority came from the importer, open its **Source** tab and read the **Import Log**. It lists every conversion the importer made and every line it switched off.
 
 ## Common causes
 
-- **The line waits for the target to die.** `fight_remains` reads 3600 with several enemies, and it and the target's time-to-die values read 3600 while there is no estimate, so a test such as `fight_remains<8` does not pass then. A snapshot's Targets section shows the estimate on its `time to die` line.
+- **The line waits for the target to die.** `fight_remains` and the target's time-to-die values read 3600 while there is no estimate; with several enemies `fight_remains` reads 3600 until every counted enemy has one (10 to 25 seconds for an enemy that is not the target), so a test such as `fight_remains<8` does not pass then. A snapshot's Targets section shows the target's estimate on its `time to die` line and each other enemy's under `targets:`.
 - **The line reads target health.** It reads in whole-percent steps, no lower than 2 while the target lives (`target.health.pct<2` never passes), and 100 for a moment after a target change. If the game offers no reading, it reads 100 unless an ability usable only at low target health has narrowed it, so a test such as `target.health.pct<20` never passes.
 - **The line tests a range that is not known yet.** While Hekili Forever cannot bracket the distance, `target.withinN` and `target.outsideN` are both true. Add `action.<key>.in_range` when the line must wait for range.
 - **A line above it always wins.** The walk keeps the line that is ready soonest. Move the line up, or narrow the condition of the line above.

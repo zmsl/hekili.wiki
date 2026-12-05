@@ -24,6 +24,7 @@ The game hides resources ([What Hekili Forever can and cannot know](What-Hekili-
 | `<resource>.max` | number | The maximum | Read | `energy.max>100` |
 | `<resource>.pct` | percent | `current` as a share of `max` | Estimated while hidden | `mana.pct<50` |
 | `<resource>.pct_lo` | percent | `lo` as a share of `max` | Estimated while hidden | `mana.pct_lo<30` |
+| `<resource>.pct_hi` | percent | `hi` as a share of `max` | Estimated while hidden | `mana.pct_hi<30` |
 | `<resource>.deficit` | number | `max` minus `current` | Estimated while hidden | `energy.deficit<20` |
 | `<resource>.deficit_pct` | percent | `deficit` as a share of `max` | Estimated while hidden | `mana.deficit_pct>40` |
 | `<resource>.regen` | number per second | The regeneration rate now | Modelled | `energy.regen>10` |
@@ -35,7 +36,7 @@ The game hides resources ([What Hekili Forever can and cannot know](What-Hekili-
 
 ### Testing the low end
 
-A line that spends a resource should test `lo`, so that it is shown only when the cost is certain to be there. `pct_lo` does the same as a percentage of the maximum. From Feral (wowsims.com), shortened:
+A line that spends a resource should test `lo`, so that it is shown only once even the low end of Hekili's estimate covers the cost. `pct_lo` does the same as a percentage of the maximum. From Feral (wowsims.com), shortened:
 
 ```text
 actions+=/ferocious_bite,if=...combo_points.current>=5&(buff.clearcasting.up&energy.lo>=50)...
@@ -49,7 +50,7 @@ actions+=/life_tap,if=(mana.pct_lo<30&fight_remains>60)
 
 ### Comparisons that wait
 
-When a comparison asks a resource to reach a value, as in `energy.lo>=60` or `60<=energy.lo`, Hekili Forever does not only test it now. It works out how long the resource takes to get there and shows the ability that far ahead in the queue, with its wait. This applies to `<resource>`, `.lo`, `.pct` and `.pct_lo`. A comparison in the other direction, such as `energy.lo<=57`, is tested at each step only.
+When a comparison asks a resource to reach a value, as in `energy.lo>=60` or `60<=energy.lo`, Hekili Forever does not only test it now. It works out how long the resource takes to get there and shows the ability that far ahead in the queue, with its wait. This applies to `<resource>`, `.lo`, `.hi`, `.pct`, `.pct_lo` and `.pct_hi`. A comparison in the other direction, such as `energy.hi<=57`, is tested at each step only.
 
 ## Time to die
 
@@ -57,13 +58,15 @@ When a comparison asks a resource to reach a value, as in `energy.lo>=60` or `60
 <!-- Do not edit: written by `make wiki-build` (tools/wiki/manifest.lua). -->
 | Expression | Type | Meaning | On Forever | Example |
 |---|---|---|---|---|
-| `fight_remains` | seconds | Time until the longest-lived enemy dies | With one enemy, the target's estimated time to die; 3600 (unknown) with several or no estimate | `fight_remains>60` |
+| `fight_remains` | seconds | Time until the longest-lived enemy dies | With one enemy, the target's estimated time to die; with several, the longest estimate among the target and up to four other enemies with a nameplate; 3600 (unknown) while a counted enemy has none | `fight_remains>60` |
+| `fight_remains_known` | boolean | Whether the time until the longest-lived enemy dies is known | True only while fight_remains reads a real estimate | `fight_remains_known&fight_remains>380` |
 | `target.time_to_die` | seconds | Time until the target dies | An estimate; 3600 (unknown) while there is none | `target.time_to_die>12` |
+| `target.ttd_known` | boolean | Whether the target's time to die is known | True only while target.time_to_die reads a real estimate; on a line checked for a target swap it reads as fight_remains_known | `target.ttd_known&target.time_to_die>120` |
 | `target.time_to_pct_<N>` | seconds | Time until the target falls to N percent health | Worked out from the time-to-die estimate and the target's health; 3600 (unknown) while there is none | `target.time_to_pct_20>5` |
 <!-- /GENERATED -->
 
 > [!NOTE]
-> **On Forever:** The game hides target health, so the time to die is an estimate, and only for the current target. With several enemies, or while there is no estimate, `fight_remains` reads 3600 seconds, meaning unknown: in the Affliction line above, `fight_remains>60` then passes, and a line that needs `fight_remains<8` does not fire.
+> **On Forever:** The game hides target health, so the time to die is an estimate. `fight_remains` is the target's with one enemy and, with several enemies, the longest estimate among the target and up to four other enemies with a nameplate. It reads 3600 seconds (unknown) while any counted enemy has no estimate yet (another enemy's takes 10 to 25 seconds), when more than four other enemies are counted, or when a counted enemy has no nameplate, meaning unknown: in the Affliction line above, `fight_remains>60` then passes, and a line that needs `fight_remains<8` does not fire. `fight_remains_known` and `target.ttd_known` are true only while there is a real estimate.
 
 ### Edge cases
 
@@ -191,6 +194,7 @@ A talent key the class pack does not know reads as not taken and adds a warning 
 | `target.is_undead`, `target.is_demon` | boolean | The creature type is undead, or demon | Read | `target.is_undead` |
 | `target.moving` | boolean | The target is moving | Read out of combat; false in combat | `!target.moving` |
 | `target.health.pct` | percent | The target's health | In whole-percent steps (see below) | `target.health.pct<20` |
+| `target.casting` | boolean | The target is casting or channeling a spell the game said can be interrupted | Read; false while the game has not said, and false for a cast that cannot be interrupted | `target.casting` |
 
 From Feral (wowsims.com), shortened:
 
@@ -225,7 +229,7 @@ actions+=/cat_form,if=!buff.cat_form.up&(toggle.movement&target.outside5|target.
 `settings.<key>` reads a setting of the specialization ([Specialization options](Specializations-Reference)). A switch reads true or false, a slider a number, and a choice the key of the chosen value, compared in quotes. The built-in priorities read the settings their wowsims.com rotation switches on and off, named `settings.wowsims_<name>`. From Arms (wowsims.com):
 
 ```simc
-actions+=/whirlwind,if=settings.wowsims_stance_dance
+actions+=/recklessness,if=((settings.wowsims_recklessness&settings.wowsims_stance_dance)&(fight_remains<=buff.recklessness.duration|fight_remains>(cooldown.recklessness.duration+(buff.recklessness.duration/2))))
 ```
 
 A setting key that the specialization does not have reads as missing, which counts as false.

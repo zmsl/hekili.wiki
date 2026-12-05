@@ -34,12 +34,12 @@ spec:RegisterResource(
     Enum.PowerType.Energy,
     { bear_pause = { aura = "bear_form", mult = 0 } },
     nil,
-    { regen = 10, refundOnAvoid = 0.8 }
+    { regen = 10, rest = "max", refundOnAvoid = 0.8 }
 )
-spec:RegisterResource(Enum.PowerType.ComboPoints)
+spec:RegisterResource(Enum.PowerType.ComboPoints, nil, nil, { onTarget = true, points = true })
 ```
 
-Energy comes in at 10 a second, stops while Bear Form is up, and gives back 80% of an avoided ability's cost. Combo points are read plainly from the game and need nothing more.
+Energy comes in at 10 a second, stops while Bear Form is up, rests full out of combat and gives back 80% of an avoided ability's cost. Combo points are read plainly from the game, count on the current target only, and are a count rather than a pool.
 
 In both layers the resource reads as `<key>.current` (the best guess), `<key>.lo` and `<key>.hi` (the ends of the belief's band), `<key>.max` and more ([APL expression reference](APL-Expression-Reference)).
 
@@ -59,6 +59,7 @@ A swing entry pays the resource on each white melee swing, as rage is paid. The 
 | `value` | Both | The amount one landed swing pays: a number or a function |
 | `crit` | Both | The amount a critical swing pays instead |
 | `width` | Both | The half-width of `value`: a random part the belief cannot see, such as a proc's expected gain. A landed swing raises the floor by `value - width` and the top by `value + width`; each forecast swing, a pending one included, steps the simulation's floor and top the same way. A number or a function; none when absent |
+| `critMay` | Belief | What a critical swing may pay beyond `crit`: a proc with a chance under 100%. Only the top allows it; the floor and the estimate never count it. A number or a function; none when absent |
 | `taken` | Belief | `function(kind, amount, attacker)`: the resource gained from a hit on the player, as an expected gain and its half-width. The simulation forecasts the rate the belief learns from it. `kind` is `"WOUND"`, `"BLOCKED"`, `"BLOCK"`, `"DODGE"`, `"PARRY"` or `"MISS"`. |
 | `last` | Simulation | The time of the last swing, from which the forecast steps |
 | `interval` | Simulation | The swing period, such as `"mainhand_speed"` |
@@ -79,7 +80,7 @@ mainhand = {
         return BEAR_RAGE_RATE * BEAR_SWING
     end,
     crit = function()
-        return BEAR_RAGE_RATE * BEAR_SWING + primalFury(talent.primal_fury.rank)
+        return BEAR_RAGE_RATE * BEAR_SWING + (talent.primal_fury.rank >= 2 and PRIMAL_FURY or 0)
     end,
 },
 ```
@@ -148,6 +149,9 @@ A race applies a rate entry with `race:RegisterRegenMod({ resource, aura, ... })
 | `decayInterval` | function | The seconds between decay steps; with `decay`, the decay is stepped |
 | `fsr` | table | The five-second rule's parts ([below](#the-five-second-rule)) |
 | `refundOnAvoid` | number | The class's default share of an avoided ability's cost given back ([below](#refunds)) |
+| `rest` | `"max"` or `"zero"` | Where the pool rests out of combat. Energy and mana declare `"max"`. Without it, 0, as rage rests. On a `"max"` pool the game's out-of-combat rate of 0 is taken as a form's pause, not as a rate. |
+| `onTarget` | boolean | True when the game binds the count to one target, as combo points: only the current target's count is usable |
+| `points` | boolean | True for a count rather than a pool: a race's percentage maximum bonus never scales it |
 
 From `src/Hekili_Druid/Druid.lua`, rage decays 1.25 a second out of combat, in one-second steps:
 

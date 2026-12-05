@@ -51,7 +51,7 @@ A generated table is written from the running addon at publish time, so it canno
 | Shaman | Enhancement | 10 |
 | Hunter | Beast Mastery, Marksmanship, Survival | 35 |
 | Mage | Arcane, Fire, Frost | 30 |
-| Priest | Discipline, Shadow | 30 |
+| Priest | Shadow | 30 |
 | Warlock | Affliction, Demonology, Destruction | 30 |
 <!-- /GENERATED -->
 ```

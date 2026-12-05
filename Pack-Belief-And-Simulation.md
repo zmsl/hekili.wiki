@@ -75,7 +75,8 @@ The two layers also need different things.
 
 - **The simulation may use helpers the belief does not have.** Bear Form's `handler` calls the state function `swap_form`, registered with `RegisterStateFunction`, which exists only in the simulation. Its `now` writes the same steps out with the belief's verbs.
 - **The belief has verbs the simulation does not need.** Shifting into Bear Form loses all rage and then gains a share from the Furor talent, which below the talent's last rank is a roll the addon cannot see. The belief records that as a range with `resetResource`; the simulation spends its low end and gains only the certain part.
-- **A gain that may not come is never counted.** Relentless Strikes restores energy after a finisher only by a chance below 100% at most talent ranks and combo points. Its `now` calls `mayGain`, which adds nothing, so that a proc that did come is not mistaken for faster energy regeneration; the `handler` gains nothing either.
+- **A gain that may not come is never promised.** Relentless Strikes restores energy after a finisher only by a chance below 100% at most talent ranks and combo points. Its `now` calls `mayGain`, which adds nothing to the estimate or the floor and only raises the ceiling by the amount, so that a proc that did come is neither promised nor mistaken for faster energy regeneration; the `handler` gains nothing either. Sanctified Judgement's mana refund below its last rank and the Bonescythe Armor 4-piece's 5 energy on a Backstab, Sinister Strike or Hemorrhage critical strike are declared the same way.
+- **A finisher that may refund declares what it spends.** A finisher whose cost can come back after a miss (a Rogue's Eviscerate, with its combo points) calls `spend(<plain counter>)` in its `now`, such as `spend(combo_points.current, "combo_points")`, so the belief takes the points as gone only when the counter plainly falls, which proves the finisher landed, and keeps them while it may have missed.
 
 From `src/Hekili_Druid/Druid.lua`, shortened:
 
@@ -138,7 +139,7 @@ Each belief estimate of a hidden value is a band: a low end, a best guess and a 
 
 A write from `now` is a modelled sample at the cast's time. A later observation overrides it: if the client reports that an ability cannot be used for lack of rage, the rage must be below its cost, and the band moves to agree. A `now` that is slightly wrong therefore corrects itself at the next observation, while a missing `now` leaves the belief wrong until then.
 
-A resource exposes its band as `current` (the best guess), `lo` and `hi`, in both layers. The simulation carries the low end forward beside the estimate, and the check that a press is affordable reads the low end. A priority line that tests `energy.lo>=60` is therefore shown only when the energy is certain to be there ([APL expression reference](APL-Expression-Reference)).
+A resource exposes its band as `current` (the best guess), `lo` and `hi`, in both layers. The simulation carries the low end forward beside the estimate, and the check that a press is affordable reads the low end. A priority line that tests `energy.lo>=60` is therefore shown only once the low end reaches 60 ([APL expression reference](APL-Expression-Reference)).
 
 > [!NOTE]
 > **On Forever:** A resource the client reports plainly, such as combo points, has no band: all three parts read the same value.

@@ -12,7 +12,7 @@ The **Accuracy** page reports, for most specializations and priorities, how clos
 |---|---|
 | Measured on | Hekili Forever v0.8.0 |
 | Priorities | Built from wowsims.com as of 2026-11-07 |
-| Specializations and priorities | 27 |
+| Specializations and priorities | 26 |
 | Scale | 0 to 1; higher is better |
 | Produced by | `make accuracy` in the repository |
 <!-- /GENERATED -->
@@ -48,7 +48,6 @@ The three measures are:
 | Paladin | Protection | 0.958 / 0.958 | 1.000 / 1.000 | 1.000 / 1.000 |
 | Paladin | Retribution | 0.933 / 0.822 | 0.995 / 0.977 | 0.996 / 0.950 |
 | Priest | Shadow | 1.000 / 1.000 | 0.997 / 0.996 | 0.996 / 0.994 |
-| Priest | Smite | 0.932 / 0.932 | 0.945 / 0.945 | 0.950 / 0.950 |
 | Rogue | Assassination | 0.978 / 0.978 | 0.990 / 0.990 | 0.992 / 0.993 |
 | Rogue | Combat | 0.991 / 0.991 | 0.989 / 0.987 | 0.988 / 0.989 |
 | Rogue | Subtlety | 0.990 / 0.990 | 0.983 / 0.984 | 0.985 / 0.980 |

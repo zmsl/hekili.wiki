@@ -42,27 +42,27 @@ The table below lists every field, shown for the Warrior's Arms priority: list n
 | Source | Priority (SimulationCraft Action Priority List) | text | Yes | n/a | If this pack's action lists were imported from a SimulationCraft profile, the profile is included here. |
 | Source | Import | button | Yes | n/a | Clear existing action list(s) and load the priority above. |
 | Source | Import Log | text | In some cases | n/a | n/a |
-| Action Lists | Action List | choice | Yes | cd_racials; default; pre_pull_move; pre_pull_stance; precombat; sunder_armor | Select the action list to view or modify. |
-| Action Lists | Entry | choice | Yes | 33 choices | Select the entry to modify in this action list. |
+| Action Lists | Action List | choice | Yes | cd_racials; cd_trinkets; default; pre_pull_move; pre_pull_stance; precombat; sunder_armor; sunder_armor_refresh | Select the action list to view or modify. |
+| Action Lists | Entry | choice | Yes | 36 choices | Select the entry to modify in this action list. |
 | Action Lists | List Name | text | In some cases | n/a | n/a |
 | Action Lists | Add List | button | In some cases | n/a | n/a |
 | Action Lists | Cancel | button | In some cases | n/a | n/a |
 | Action Lists | Enabled | toggle | Yes | n/a | If disabled, this entry will not be shown even if its criteria are met. |
 | Action Lists | Create New Entry | button | In some cases | n/a | n/a |
-| Action Lists | Action | choice | Yes | 63 choices | Select the action that will be recommended when this entry's criteria are met. |
-| Action Lists | Action Name | choice | In some cases | 63 choices | Specify the action to cancel; the result is that the addon will allow the channel to be removed immediately. |
+| Action Lists | Action | choice | Yes | 71 choices | Select the action that will be recommended when this entry's criteria are met. |
+| Action Lists | Action Name | choice | In some cases | 71 choices | Specify the action to cancel; the result is that the addon will allow the channel to be removed immediately. |
 | Action Lists | Buff Name | choice | In some cases | 29 choices | Specify the buff to remove. |
-| Action Lists | Action List | choice | In some cases | cd_racials; pre_pull_move; pre_pull_stance; precombat; sunder_armor | n/a |
+| Action Lists | Action List | choice | In some cases | cd_racials; cd_trinkets; pre_pull_move; pre_pull_stance; precombat; sunder_armor; sunder_armor_refresh | n/a |
 | Action Lists | Max Energy | toggle | In some cases | n/a | When checked, this entry waits until the player has enough energy for the ability's full bonus from extra energy. |
 | Action Lists | Potion | choice | In some cases | Default | n/a |
 | Action Lists | Seconds | text | In some cases | n/a | n/a |
-| Action Lists | Window Name | choice | In some cases | n/a | Specify the rotation window to open or close. |
+| Action Lists | Window Name | choice | In some cases | overpower; revenge; victory_rush | Specify the rotation window to open or close. |
 | Action Lists | Description | text | Yes | n/a | This allows you to provide text that explains this entry, which will show when you Pause and mouseover the ability to see why this entry was recommended. |
 | Action Lists | Variable Name | text | In some cases | n/a | Specify a name for this variable. |
 | Action Lists | Operation | choice | In some cases | 14 choices | n/a |
-| Action Lists | Pool for Next Entry (Healing Potion) | toggle | In some cases | n/a | If checked, the addon will pool resources until the next entry has enough resources to use. |
+| Action Lists | Pool for Next Entry (Shatter Curse) | toggle | In some cases | n/a | If checked, the addon will pool resources until the next entry has enough resources to use. |
 | Action Lists | Extra Pooling | text | In some cases | n/a | Specify the amount of extra resources to pool in addition to what is needed for the next entry. |
-| Action Lists | Pooling Time | text | In some cases | n/a | Specify the time, in seconds, as a number or as an expression that evaluates to a number. |
+| Action Lists | Pooling Time | text | In some cases | n/a | Kept with the line and in exports, but it has no effect here: the entries below this one wait while its conditions are true, and are shown from the time they stop being true. |
 | Action Lists | Conditions | text | Yes | n/a | Specify Conditions that must be met for this action to be recommended or used in generating recommendations. |
 | Action Lists | Value | text | In some cases | n/a | Provide the value to store (or calculate) when this variable is invoked. |
 | Action Lists | Value when Conditions are Not Met | text | In some cases | n/a | Provide the value to store (or calculate) if Conditions are not met. |
@@ -75,10 +75,10 @@ The table below lists every field, shown for the Warrior's Arms priority: list n
 | Action Lists | Max Cycle Targets | text | In some cases | n/a | If cycle targets is checked, the addon will check up to the specified number of targets. |
 | Action Lists | Check Movement | toggle | In some cases | n/a | If checked, this entry can only be recommended when your character movement matches the setting. |
 | Action Lists | Movement | choice | In some cases | Stationary; Moving | If set, this entry can only be recommended when your movement matches the setting. |
-| Action Lists | Use Off GCD | toggle | Yes | n/a | If checked, this entry can be checked even if the global cooldown (GCD) is active. |
-| Action Lists | Use While Casting | toggle | Yes | n/a | If checked, this entry can be checked even if you are already casting or channeling. |
-| Action Lists | During Channel | toggle | Yes | n/a | If checked, this entry can only be used if you are channeling another spell. |
-| Action Lists | Focus Tier | slider | Yes | 0 to 5, step 1 | Timeline style: 0 is off; a tier (1 highest) makes this entry a focus candidate. |
+| Action Lists | Use Off GCD | toggle | In some cases | n/a | If checked, this entry can be checked even if the global cooldown (GCD) is active. |
+| Action Lists | Use While Casting | toggle | In some cases | n/a | If checked, this entry can be checked even if you are already casting or channeling. |
+| Action Lists | During Channel | toggle | In some cases | n/a | If checked, this entry can only be used if you are channeling another spell. |
+| Action Lists | Focus Tier | slider | In some cases | 0 to 5, step 1 | Timeline style: 0 is off; a tier (1 highest) makes this entry a focus candidate. |
 | Action Lists | Entry Cooldown | text | In some cases | n/a | If set, this entry cannot be recommended unless this time has passed since the last time the ability was used. |
 | Action Lists | Test Conditions Immediately | toggle | In some cases | n/a | If checked, the Conditions (above) must be met immediately for this action to be recommended or used. |
 | Action Lists | Additional Immediate Criteria | text | In some cases | n/a | If entered, these Immediate Criteria must be met before the Conditions above will be tested. |

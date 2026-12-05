@@ -28,12 +28,13 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterCombatLogEvent` | `func` | class | n/a |
 | `RegisterCostMod` | `def` | class, shared, race | Shared, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterCycle` | `func` | class | n/a |
-| `RegisterEvent` | `event, func` | class | Warrior, Shaman, Hunter |
+| `RegisterEvent` | `event, func` | class | Shaman, Hunter |
 | `RegisterGcdMod` | `def` | class | Druid |
-| `RegisterGear` | `...` | class | Druid, Paladin, Shaman, Hunter, Warlock |
+| `RegisterGear` | `...` | class | Druid, Rogue, Paladin, Shaman, Hunter, Warlock |
 | `RegisterHook` | `hook, func, noState` | class | Warrior, Druid, Rogue, Shaman, Hunter |
 | `RegisterOptions` | `options` | class | n/a |
 | `RegisterPack` | `name, version, import` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
+| `RegisterPackIDs` | `ids` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterPet` | `token, id, spell, duration, ...` | class | n/a |
 | `RegisterPets` | `pets` | class | Hunter, Warlock |
 | `RegisterPhase` | `key, start, finish, ...` | class | n/a |
@@ -54,17 +55,18 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterSelector` | `key, target, condition` | class | Druid, Paladin, Mage, Warlock |
 | `RegisterSetBonus` | `key, spellID` | class | Druid, Paladin, Hunter, Warlock |
 | `RegisterSetBonuses` | `...` | class | n/a |
-| `RegisterSetting` | `key, value, option, ...` | class, shared | Shared, Warrior, Druid, Rogue, Paladin, Hunter, Mage, Priest, Warlock |
+| `RegisterSetting` | `key, value, option, ...` | class, shared | Shared, Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterStateExpr` | `key, func` | class, shared | Shared, Warrior, Druid, Paladin, Shaman, Hunter, Warlock |
 | `RegisterStateFunction` | `key, func` | class | Warrior, Druid |
 | `RegisterStateTable` | `key, data` | class | Rogue |
 | `RegisterTalents` | `talents` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterTotem` | `token, id, ...` | class | n/a |
+| `RegisterTotemSlots` | `slots` | class | Shaman |
 | `RegisterTotems` | `totems` | class | Shaman |
 | `RegisterTtdLines` | `def` | shared | Shared |
 | `RegisterUnitEvent` | `event, unit1, unit2, func` | class | n/a |
 | `RegisterVariable` | `key, func` | class | n/a |
-| `RegisterWindow` | `name, data` | class | Rogue, Paladin, Hunter |
+| `RegisterWindow` | `name, data` | class | Warrior, Rogue, Paladin, Hunter |
 
 Offered by: the registration object (class: Hekili:NewClass; shared: Hekili:NewShared; race: Hekili:NewRace). n/a: no parameters, or no content addon calls it.
 <!-- /GENERATED -->
@@ -169,6 +171,12 @@ spec:RegisterPets({
 
 `RegisterTotems({ [key] = { id, copy } })` names the totems; the Shaman's file builds its table from its totem list and passes it. `RegisterPet` and `RegisterTotem` are the single forms; no class pack calls them directly.
 
+`RegisterTotemSlots({ [element] = { slot = n } })` names the elements `totem.<element>` and the belief's `summonTotem` read, each with the game's totem slot (1 to 4) it fills. Only the belief reads them: the simulation's `totem.<element>` keeps its own four elements (fire, earth, water, air), so a new element name is seen by the belief alone. From `src/Hekili_Shaman/Shaman.lua`:
+
+```lua
+spec:RegisterTotemSlots({ fire = { slot = 1 }, earth = { slot = 2 }, water = { slot = 3 }, air = { slot = 4 } })
+```
+
 ### Simulation extensions
 
 These add to the simulation only; the belief does not run them.
@@ -208,14 +216,14 @@ spec:RegisterHook("reset_precast", function()
 end)
 ```
 
-`RegisterEvent(event, fn)` runs a function on a game event while the class's spec is active. From `src/Hekili_Warrior/Warrior.lua`:
+`RegisterEvent(event, fn)` runs a function on a game event while the class's spec is active. From `src/Hekili_Hunter/Hunter.lua`:
 
 ```lua
 spec:RegisterEvent("SPELL_UPDATE_USABLE", function()
-    local u = reactive(VICTORY_RUSH)
-    if u ~= victory_usable then
-        victory_usable = u
-        victorious_at = u and GetTime() or 0
+    local u = biteUsable()
+    if u ~= biteOpen then
+        biteOpen = u
+        biteAt = u and GetTime() or 0
     end
 end)
 ```
@@ -231,6 +239,7 @@ spec:RegisterWindow("riposte", {
     evaluator = riposteUsable,
     duration = 5,
     close_on_false = true,
+    reopen = true,
 })
 ```
 

@@ -23,9 +23,9 @@ In the tables, "n/a" in the "Write this instead" column means the expression can
 
 | Written for retail Hekili | Write on Forever | Why |
 |---|---|---|
-| `mana.pct<30` | `mana.pct_lo<30` | The game hides mana; the low end is the amount certain to be there. |
+| `mana.pct<30` | `mana.pct_lo<30` | The game hides mana; the low end is Hekili's best lower bound. |
 | `energy.current>=50` | `energy.lo>=50` | The same for energy and rage |
-| `time_to_pct_20>5` | `target.time_to_pct_20>5` | Only the current target's time to die is estimated. |
+| `time_to_pct_20>5` | `target.time_to_pct_20>5` | Only the current target's time to a health percent is estimated (time to die is estimated for each counted enemy with a nameplate, up to four besides the target). |
 
 From Affliction (wowsims.com), a line written this way:
 
@@ -40,29 +40,31 @@ actions+=/life_tap,if=(mana.pct_lo<30&fight_remains>60)
 | `combo_points.current` and its fields | Read | The game reports combo points; `lo`, `current` and `hi` are equal. | n/a |
 | `<resource>.max` | Read | The maximum, read from the game | n/a |
 | `<resource>.current`, `<resource>.pct` | Estimated | The best guess for mana, energy and rage, which the game hides | `<resource>.lo`, `<resource>.pct_lo` |
-| `<resource>.lo`, `<resource>.pct_lo` | Estimated | The low end of the estimate: the amount that is certain to be there | n/a |
-| `<resource>.hi` | Estimated | The high end of the estimate | n/a |
+| `<resource>.lo`, `<resource>.pct_lo` | Estimated | The low end of the estimate: Hekili's best lower bound, which can sit over the true amount | n/a |
+| `<resource>.hi`, `<resource>.pct_hi` | Estimated | The high end of the estimate: Hekili's best upper bound, which can sit under the true amount | n/a |
 | `<resource>.deficit`, `<resource>.deficit_pct` | Estimated | Worked out from the best guess | `<resource>.hi>=<resource>.max-<N>` to act before the resource caps |
 | `<resource>.regen` | Estimated | The regeneration rate the class pack models | n/a |
 | `<resource>.time_to_max`, `<resource>.time_to_<N>`, `<resource>.time_to_deficit_<N>` | Estimated | Worked out from the best guess, not the low end | A comparison that waits, such as `energy.lo>=60` |
 | `cast_regen` | Estimated | From the modelled regeneration | n/a |
 
 - A comparison such as `energy.lo>=60` also waits: Hekili Forever shows the ability as far ahead as the resource takes to arrive ([Comparisons that wait](APL-Expression-Reference#comparisons-that-wait)).
-- The high end has no percentage: write `mana.hi>=mana.max*0.9`, not `mana.pct_hi`.
+- To ask that a resource is at most an amount, test the high end, such as `rage.hi<=40`: it is true when Hekili's upper bound is at most 40. That bound can sit under the true amount, so the line can be true while the resource is over 40.
 - A resource the class does not have, such as `mana` on a class without mana, is an error in the condition.
 
 ## Time to die and fight length
 
 | Expression | Support | On Forever | Write this instead |
 |---|---|---|---|
-| `fight_remains`, `time_to_die` | Limited | With one enemy, the target's estimated time to die less the time the forecast looks ahead, no lower than 1; 3600 s less that time with several enemies or no estimate | `target.time_to_die` for the target alone |
+| `fight_remains`, `time_to_die` | Limited | With one enemy, the target's estimated time to die; with several, the longest estimate among the target and up to four other enemies with a nameplate; less the time the forecast looks ahead, no lower than 1. 3600 s less that time while a counted enemy has no estimate, more than four other enemies are counted, or one has no nameplate | `target.time_to_die` for the target alone |
+| `fight_remains_known` | Limited | True only while `fight_remains` reads a real estimate | n/a |
+| `target.ttd_known` | Estimated | True only while `target.time_to_die` reads a real estimate. On a line checked for a target swap it reads as `fight_remains_known` | n/a |
 | `target.time_to_die` | Estimated | The target's estimated time to die less the time the forecast looks ahead and no lower than 1, at any number of enemies; 3600 s while there is no estimate. On a line checked for a target swap it reads as `fight_remains` does with several enemies | n/a |
 | `target.time_to_pct_<N>` | Estimated | The target's estimated time to die scaled by its health above N percent (0 at or below N), less the time the forecast looks ahead; 3600 s less that time while there is no estimate | n/a |
 | `time_to_pct_<N>` | Fixed | 3600 s, less the time the forecast looks ahead | `target.time_to_pct_<N>` |
 | `expected_combat_length` | Limited | The estimate or 3600 s, chosen as for `fight_remains` but without the look-ahead, plus `time` | n/a |
 
 > [!NOTE]
-> **On Forever:** The time to die is an estimate from the target's health steps, and only the current target has one. 3600 means unknown, so `fight_remains>60` passes and `fight_remains<8` does not while several enemies are counted or there is no estimate. One enemy means one counted enemy ([How targets are counted](How-Targets-Are-Counted)), so an enemy that is not counted, such as one without a nameplate or outside the radius, does not make the time unknown. After a pull or a change to a new target there is no estimate until the target has lost health for at least a second and a half, so one big hit is not taken for the target's pace; on a long fight the first estimate can take several seconds more. For a few seconds after that first estimate, it can read longer than the new target's own pace when the last target died more slowly. Switching back to an enemy you were already fighting, such as a boss after an add, picks its last estimate up again instead of waiting, if its nameplate stayed shown and the game lets Hekili match it to your target (otherwise it waits as for a new target). If that enemy lost no health while you were away, its first readings, for a second or so, can be short by up to the time you were away; on a long fight it can read well too long, more so after long or repeated switches. A big hit followed by much slower damage can make the first estimates about a quarter too short, and a sudden rise in damage, such as an execute phase or stacked cooldowns, can make it unknown for about a second. The estimate can be well off early in a fight and near its end; `time` (the seconds since combat started) is read.
+> **On Forever:** The time to die is an estimate from each enemy's health steps: the target's, and with several enemies those of up to four other enemies with a nameplate, which are coarser (5% steps) and take 10 to 25 seconds to give a first estimate. 3600 means unknown, so `fight_remains>60` passes and `fight_remains<8` does not while any counted enemy has no estimate. When a counted enemy dies its time leaves `fight_remains` at once; when an estimate drops out for a moment while the game reads that enemy's health again, its last time is kept, counting down, for up to a second. `fight_remains_known` and `target.ttd_known` tell an unknown time from a long one: the built-in priorities add them to a test of more than 60 seconds left (`fight_remains_known&fight_remains>380` in Balance's Innervate line) when the line can still pass another way while the time is unknown. One enemy means one counted enemy ([How targets are counted](How-Targets-Are-Counted)), so an enemy that is not counted, such as one without a nameplate or outside the radius, does not make the time unknown. After a pull or a change to a new target there is no estimate until the target has lost health for at least a second and a half, so one big hit is not taken for the target's pace; on a long fight the first estimate can take several seconds more. For a few seconds after that first estimate, it can read longer than the new target's own pace when the last target died more slowly. Switching back to an enemy you were already fighting, such as a boss after an add, picks its last estimate up again instead of waiting, if its nameplate stayed shown and the game lets Hekili match it to your target (otherwise it waits as for a new target). If that enemy lost no health while you were away, its first readings, for a second or so, can be short by up to the time you were away; on a long fight it can read well too long, more so after long or repeated switches. A big hit followed by much slower damage can make the first estimates about a quarter too short, and a sudden rise in damage, such as an execute phase or stacked cooldowns, can make it unknown for about a second. The estimate can be well off early in a fight and near its end; `time` (the seconds since combat started) is read.
 
 ## Health
 
@@ -117,7 +119,7 @@ actions+=/life_tap,if=(mana.pct_lo<30&fight_remains>60)
 | `target.is_boss` | Read | Read from the game, in the open world and in dungeon and raid boss fights | n/a |
 | `target.creature_type`, `target.is_undead`, `target.is_demon` | Limited | Read in the open world; `unknown` and false in dungeons and raids | n/a |
 | `target.is_targeting_player` | Limited | Read in the open world; false while the game hides it, as in dungeon fights | n/a |
-| `target.casting` | Estimated | Whether the target is casting is read; how long the cast lasts is not | n/a |
+| `target.casting` | Read | True while the target casts something the game said can be interrupted; false while that is not known, and for a cast that cannot be interrupted. How much of the cast is left is read in bands (LibHiddenValues) for interrupt timing | n/a |
 | `target.moving` | Limited | Read out of combat; false in combat, because the game hides the target's speed | n/a |
 
 ## Enemies
@@ -125,7 +127,7 @@ actions+=/life_tap,if=(mana.pct_lo<30&fight_remains>60)
 | Expression | Support | On Forever | Write this instead |
 |---|---|---|---|
 | `active_enemies`, `spell_targets.<key>` | Limited | Counts the target and the enemies with a nameplate, with **Count Nameplates Near You**; without enemy nameplates it is usually 1, in dungeons and raids always ([How targets are counted](How-Targets-Are-Counted)) | n/a |
-| `cycle_enemies` | Limited | Needs **Allow Target Swaps** and enemy nameplates; otherwise 1 | n/a |
+| `cycle_enemies` | Limited | Needs **Allow Target Swaps** and enemy nameplates; otherwise 1. With several enemies in combat, an enemy whose estimated time to die is 6 s or less by default (or that just died) is not counted; an enemy with no estimate yet is | n/a |
 | `raid_event.adds.up`, `.count`, `.in`, `.remains` | Limited | Worked out from `active_enemies`; `.remains` reads `fight_remains` | `active_enemies>1` |
 
 ## The player and the fight

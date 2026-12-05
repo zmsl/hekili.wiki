@@ -15,7 +15,7 @@ Every built-in priority is translated from a rotation at [wowsims.com](https://w
 | Class | Specialization | Default priority | Other built-in priorities |
 |---|---|---|---|
 | Warrior | Arms | Arms (wowsims.com) | n/a |
-| Warrior | Fury | Fury (wowsims.com) | n/a |
+| Warrior | Fury | Fury (wowsims.com) | Fury 2H (wowsims.com) |
 | Warrior | Protection | Protection (wowsims.com) | n/a |
 | Druid | Balance | Balance (wowsims.com) | n/a |
 | Druid | Feral | Feral (wowsims.com) | n/a |
@@ -26,7 +26,7 @@ Every built-in priority is translated from a rotation at [wowsims.com](https://w
 | Rogue | Subtlety | Subtlety (wowsims.com) | n/a |
 | Paladin | Holy | None: no priorities on Forever | n/a |
 | Paladin | Protection | Protection (wowsims.com) | n/a |
-| Paladin | Retribution | Retribution (wowsims.com) | Holy Shock (wowsims.com) |
+| Paladin | Retribution | Retribution (wowsims.com) | Holy Shock (wowsims.com), Retribution Seal of Fury (wowsims.com) |
 | Shaman | Elemental | Elemental (wowsims.com) | n/a |
 | Shaman | Enhancement | Enhancement (wowsims.com) | n/a |
 | Shaman | Restoration | None: no priorities on Forever | n/a |
@@ -36,7 +36,7 @@ Every built-in priority is translated from a rotation at [wowsims.com](https://w
 | Mage | Arcane | Arcane (wowsims.com) | n/a |
 | Mage | Fire | Fire (wowsims.com) | Frostfire (wowsims.com) |
 | Mage | Frost | Frost (wowsims.com) | n/a |
-| Priest | Discipline | Smite (wowsims.com) | n/a |
+| Priest | Discipline | None: no priorities on Forever | n/a |
 | Priest | Holy | None: no priorities on Forever | n/a |
 | Priest | Shadow | Shadow (wowsims.com) | n/a |
 | Warlock | Affliction | Affliction (wowsims.com) | SM Ruin (wowsims.com) |
@@ -52,6 +52,8 @@ Notes on the table:
 - "None: no priorities on Forever" marks a healing specialization. Hekili Forever recommends nothing while it is active, and its page under **Priorities** says so.
 - Some other built-in priorities are picked automatically from your talents; [Choosing a priority](Choosing-A-Priority) explains when. Any of them can be chosen by hand.
 - The Hunter Turret priorities stand and shoot, with no melee. Survival Melee fights in melee with two weapons. Survival (wowsims.com) weaves melee strikes in between shots.
+- Retribution Seal of Fury (wowsims.com) is the Retribution rotation with Unsealed Wrath that twists Seal of Righteousness and Seal of Fury instead of Seal of Command; it uses the same talents as Retribution (wowsims.com). It is never picked for you: choose it by hand.
+- Fury 2H (wowsims.com) is the Fury rotation for a two-handed weapon; Fury (wowsims.com) is the one for two one-handed weapons. Fury 2H is never picked for you: choose it by hand.
 
 ## See also
 

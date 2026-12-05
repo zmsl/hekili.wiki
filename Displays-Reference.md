@@ -113,8 +113,8 @@ The **Style** tab of a display that uses the Classic style.
 | Gamepad > Position | X Offset | slider | Yes | 1 | -50 to 50, step 1 | n/a |
 | Gamepad > Position | Y Offset | slider | Yes | -1 | -50 to 50, step 1 | n/a |
 | Gamepad > Position | Size | slider | Yes | 12 | 8 to 64, step 1 | The size of the controller button pictures, in pixels. |
-| Gamepad > ConsolePort | Use ConsolePort Buttons | toggle | Yes | Off | n/a | n/a |
-| Gamepad > ConsolePort | ConsolePort Button Zoom | slider | Yes | n/a | 0 to 1, step 0.01 | The ConsolePort button textures generally have a significant amount of blank padding around them. |
+| Gamepad | Use Buttons | toggle | In some cases | Off | n/a | n/a |
+| Gamepad | Button Zoom | slider | In some cases | n/a | 0 to 1, step 0.01 | The button textures generally have a significant amount of blank padding around them. |
 | Captions | Enabled | toggle | Yes | Off | n/a | If enabled, when the first ability shown has a descriptive caption, the caption will be shown. |
 | Captions | Enabled for Queued Icons | toggle | Yes | Off | n/a | If enabled, descriptive captions will be shown for queued abilities, if appropriate. |
 | Captions > Position | Anchor Point | choice | Yes | Bottom | Bottom; Top | n/a |

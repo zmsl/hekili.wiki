@@ -124,7 +124,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Rogue | Assassination, Combat, Subtlety | Use Expose Armor | toggle | Off | Keeps Expose Armor on the target and holds your other finishers while it needs refreshing, for when your raid assigns it to you. |
 | Rogue | Assassination, Combat, Subtlety | Start in Stealth | toggle | Off | Recommends Stealth before the pull. |
 | Rogue | Assassination, Combat, Subtlety | Use Ambush Opener | toggle | Off | Opens the fight with Ambush when you start in Stealth. |
-| Rogue | Assassination, Combat, Subtlety | Use Vanish for Damage | toggle | On | Recommends Vanish during the fight for its damage, then Ambush from the Stealth it gives with Improved Ambush; without it, Garrote only if its effect is not already on the target. |
+| Rogue | Assassination, Combat, Subtlety | Use Vanish for Damage | toggle | On | Recommends Vanish during the fight, then Garrote from the Stealth it gives, while Garrote's effect is not on the target. |
 | Rogue | Assassination, Combat, Subtlety | Prioritise Slice and Dice | toggle | Off | Refreshes Slice and Dice before your damage finishers. |
 | Paladin | Protection, Retribution | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Paladin | Protection, Retribution | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |

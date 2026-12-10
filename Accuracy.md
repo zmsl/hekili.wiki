@@ -10,9 +10,9 @@ The **Accuracy** page reports, for most specializations and priorities, how clos
 <!-- Do not edit: written by `make wiki-build` (tools/wiki/manifest.lua). -->
 | Accuracy measurements |  |
 |---|---|
-| Measured on | Hekili Forever v0.8.0 |
-| Priorities | Built from wowsims.com as of 2026-11-07 |
-| Specializations and priorities | 26 |
+| Measured on | Hekili Forever v1.0.0 |
+| Priorities | Built from wowsims.com as of 2026-12-02 |
+| Specializations and priorities | 32 |
 | Scale | 0 to 1; higher is better |
 | Produced by | `make accuracy` in the repository |
 <!-- /GENERATED -->
@@ -36,46 +36,53 @@ The three measures are:
 <!-- Do not edit: written by `make wiki-build` (tools/wiki/manifest.lua). -->
 | Class | Specialization or priority | Matches wowsims | Hidden values, solo | Hidden values, crowded target |
 |---|---|---|---|---|
-| Druid | Balance | 0.975 / 0.835 | 0.993 / 0.919 | 0.968 / 0.928 |
-| Druid | Feral | 0.965 / 0.929 | 0.947 / 0.956 | 0.952 / 0.938 |
-| Druid | Guardian | 0.632 / 0.607 | 0.876 / 0.865 | 0.894 / 0.888 |
-| Hunter | Beast Mastery | 0.958 / 0.958 | 0.994 / 0.994 | 0.997 / 0.997 |
-| Hunter | Marksmanship | 0.989 / 0.989 | 1.000 / 1.000 | 0.999 / 0.999 |
-| Hunter | Survival | 0.946 / 0.946 | 0.955 / 0.700 | 0.966 / 0.721 |
-| Mage | Arcane | 0.955 / 0.848 | 0.987 / 0.581 | 0.982 / 0.606 |
-| Mage | Fire | 0.963 / 0.815 | 0.994 / 0.780 | 0.992 / 0.803 |
-| Mage | Frostfire | 0.965 / 0.860 | 0.935 / 0.830 | 0.956 / 0.813 |
-| Paladin | Protection | 0.958 / 0.958 | 1.000 / 1.000 | 1.000 / 1.000 |
-| Paladin | Retribution | 0.933 / 0.822 | 0.995 / 0.977 | 0.996 / 0.950 |
-| Priest | Shadow | 1.000 / 1.000 | 0.997 / 0.996 | 0.996 / 0.994 |
-| Rogue | Assassination | 0.978 / 0.978 | 0.990 / 0.990 | 0.992 / 0.993 |
-| Rogue | Combat | 0.991 / 0.991 | 0.989 / 0.987 | 0.988 / 0.989 |
-| Rogue | Subtlety | 0.990 / 0.990 | 0.983 / 0.984 | 0.985 / 0.980 |
-| Shaman | Elemental | 0.896 / 0.896 | 0.994 / 0.971 | 0.995 / 0.974 |
-| Shaman | Enhancement | 0.969 / 0.763 | 0.953 / 0.175 | 0.948 / 0.177 |
-| Warlock | Affliction | 0.833 / 0.750 | 0.988 / 0.844 | 0.987 / 0.833 |
-| Warlock | Demonology | 0.872 / 0.829 | 0.949 / 0.949 | 0.945 / 0.945 |
-| Warlock | Destruction | 0.908 / 0.908 | 0.985 / 0.985 | 0.985 / 0.985 |
-| Warlock | SM Ruin | 0.798 / 0.787 | 0.981 / 0.963 | 0.972 / 0.951 |
-| Warlock | Shadow Brand | 0.718 / 0.718 | 0.984 / 0.984 | 0.967 / 0.967 |
-| Warrior | Arms | 0.886 / 0.886 | 0.958 / 0.958 | 0.862 / 0.859 |
-| Warrior | Fury | 0.869 / 0.869 | 0.922 / 0.922 | 0.835 / 0.845 |
-| Warrior | Fury (level 24) | n/a | 0.924 / 0.926 | 0.853 / 0.850 |
-| Warrior | Protection | 0.920 / 0.920 | 0.893 / 0.841 | 0.873 / 0.870 |
+| Druid | Balance | 0.918 / 0.816 | 0.994 / 0.972 | 0.882 / 0.881 |
+| Druid | Feral | 0.989 / 0.956 | 0.984 / 0.960 | 0.979 / 0.944 |
+| Druid | Guardian | 0.965 / 0.965 | 0.907 / 0.900 | 0.829 / 0.813 |
+| Hunter | Beast Mastery Turret | 0.796 / 0.796 | 0.987 / 0.987 | 0.985 / 0.985 |
+| Hunter | Marksmanship Turret | 1.000 / 1.000 | 0.997 / 0.997 | 0.998 / 0.998 |
+| Hunter | Survival | 0.964 / 0.964 | 0.983 / 0.981 | 0.986 / 0.986 |
+| Hunter | Survival Melee | 1.000 / 1.000 | 0.992 / 0.992 | 0.993 / 0.993 |
+| Hunter | Survival Turret | 1.000 / 1.000 | 0.999 / 0.999 | 0.997 / 0.997 |
+| Mage | Arcane | 0.984 / 0.688 | 0.985 / 0.549 | 0.988 / 0.549 |
+| Mage | Fire | 0.963 / 0.778 | 0.980 / 0.745 | 0.980 / 0.747 |
+| Mage | Frost | 0.982 / 0.982 | 0.995 / 0.926 | 0.997 / 0.953 |
+| Mage | Frostfire | 1.000 / 0.909 | 0.891 / 0.818 | 0.882 / 0.795 |
+| Paladin | Holy Shock | 0.985 / 0.985 | 0.991 / 0.991 | 0.987 / 0.987 |
+| Paladin | Protection | 0.907 / 0.907 | 1.000 / 1.000 | 1.000 / 1.000 |
+| Paladin | Retribution | 0.970 / 0.864 | 0.990 / 0.990 | 0.993 / 0.988 |
+| Paladin | Retribution Seal of Fury | 0.955 / 0.910 | 0.995 / 0.986 | 0.993 / 0.983 |
+| Priest | Shadow | 1.000 / 1.000 | 0.997 / 0.997 | 0.997 / 0.998 |
+| Rogue | Assassination | 0.990 / 0.990 | 0.991 / 0.991 | 0.996 / 0.996 |
+| Rogue | Combat | 0.982 / 0.982 | 0.995 / 0.995 | 0.995 / 0.994 |
+| Rogue | Subtlety | 0.990 / 0.990 | 0.994 / 0.979 | 0.995 / 0.982 |
+| Shaman | Elemental | 0.990 / 0.981 | 0.996 / 0.920 | 0.995 / 0.934 |
+| Shaman | Enhancement | 1.000 / 0.840 | 0.971 / 0.173 | 0.967 / 0.176 |
+| Warlock | Affliction | 0.897 / 0.824 | 0.994 / 0.809 | 0.972 / 0.820 |
+| Warlock | Demonology | 0.991 / 0.940 | 0.996 / 0.996 | 0.987 / 0.987 |
+| Warlock | Destruction | 0.964 / 0.964 | 0.996 / 0.996 | 0.982 / 0.982 |
+| Warlock | SM Ruin | 0.894 / 0.872 | 0.996 / 0.981 | 0.979 / 0.963 |
+| Warlock | Shadow Brand | 0.835 / 0.825 | 0.998 / 0.998 | 0.981 / 0.981 |
+| Warrior | Arms | 0.916 / 0.916 | 0.961 / 0.961 | 0.875 / 0.875 |
+| Warrior | Fury | 0.922 / 0.922 | 0.905 / 0.911 | 0.846 / 0.863 |
+| Warrior | Fury 2H | 0.935 / 0.935 | 0.963 / 0.963 | 0.907 / 0.907 |
+| Warrior | Fury (level 24) | n/a | 0.928 / 0.928 | 0.863 / 0.863 |
+| Warrior | Protection | 0.972 / 0.981 | 0.852 / 0.852 | 0.799 / 0.799 |
 
 n/a: wowsims has no fight log for this case.
 <!-- /GENERATED -->
 
 ## Lowest values
 
-- **Guardian, matches wowsims (0.632):** the game hides the rage gained from hits the player takes, and Hekili Forever does not estimate it from the hits. Where the game allows it, that rage shows in the 1% step of rage that Hekili Forever reads, but these tests run without that step. In them Lacerate, Maul and Primal Bite therefore appear only once the game reports enough rage to use them.
-- **Live-like, solo:** the largest drops are for priorities that depend on the player's own buffs: Enhancement (0.175), Arcane (0.581), Survival (0.700) and Fire (0.780). Priorities that test none of their own buffs do not change.
+- **Matches wowsims, full information:** Beast Mastery Turret (0.796) and Shadow Brand (0.835) are the lowest. Every other priority is at 0.89 or above.
+- **Hidden values, full information:** the two tanks are the lowest: Warrior Protection (0.852 solo, 0.799 crowded target) and Guardian (0.907 solo, 0.829 crowded target). Both spend rage gained from hits they take, which the game hides.
+- **Live-like:** the largest drops are for priorities that depend on the player's own buffs: Enhancement (0.173 solo), Arcane (0.549 solo, 0.688 matches wowsims), Fire (0.745 solo) and Affliction (0.809 solo). Priorities that test none of their own buffs do not change.
 
 ## What the numbers do not show
 
 - Live play. The tests have no boss mechanics, no movement and a single target.
 - Damage. The numbers count matching decisions, not damage done.
-- Priorities that are not in the table. The measurements come from the version named in the facts table above. The Hunter Turret priorities (the Hunter defaults), Frost, Holy Shock and Survival Melee have no rows. The Hunter rows measure the priorities that weave melee strikes in between shots.
+- Priorities that are not in the table. The measurements come from the version named in the facts table above; a priority added after it has no row until the next measurement.
 
 ## See also
 

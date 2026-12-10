@@ -227,7 +227,7 @@ The **Style** tab of a display that uses the Timeline style. Its sections are **
 | Timeline > Ruler | Opacity in Combat | slider | In some cases | 0.5 | 0 to 1, step 0.05 | The ruler's opacity in combat. |
 | Timeline > Ruler | Opacity out of Combat | slider | In some cases | 0.25 | 0 to 1, step 0.05 | The ruler's opacity out of combat. |
 | Timeline > Focus | Focus Abilities | toggle | In some cases | On | n/a | An ability marked focus=N in the priority (a tier, 1 highest) takes the now circle with a countdown when it comes up within the focus horizon; the lowest tier wins, then the soonest. |
-| Timeline > Focus | Focus Horizon | slider | In some cases | 10 | 1 to 30, step 1 | Seconds ahead a focus ability takes the now circle (never past the lane's horizon). |
+| Timeline > Focus | Focus Horizon | slider | In some cases | 2 | 1 to 30, step 1 | Seconds ahead a focus ability takes the now circle (never past the lane's horizon). |
 | Timeline > Focus | Ring Color | colour | In some cases | #FFCC1A | n/a | The now circle's ring when the focus ability is ready to press. |
 
 n/a: no fixed default (a keybind not set, or a value that follows the game or another option), no range, or no description. Shown by default: Yes means the option shows when this tab is open with its default settings; it can still hide when another setting changes. In some cases means it is hidden then and appears only in some cases, for example while another option is on, for a class with a pet, for one kind of entry, or with Advanced checked.

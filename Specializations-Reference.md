@@ -64,14 +64,21 @@ The settings in the table below appear on **Specialization Settings** for the sp
 |---|---|---|---|---|---|
 | Warrior | Arms, Fury, Protection | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Warrior | Arms, Fury, Protection | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Warrior | Arms, Fury, Protection | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Warrior | Arms, Fury | Sunder Armor | choice | Help | None: never uses Sunder Armor. |
+| Warrior | Arms | Heroic Strike Threshold | slider | 90 | Heroic Strike is queued once your rage is at or above this. |
+| Warrior | Arms, Protection | Cleave Threshold | slider | 40 | With more than one enemy, Cleave is queued once your rage is at or above this. |
 | Warrior | Arms, Fury | Use Recklessness | toggle | Off | Recommends Recklessness when another use still fits in the fight or the fight is about to end, and lines your racial and trinket cooldowns up with it. |
 | Warrior | Arms | Stance Dance | toggle | On | Fights from Battle Stance. |
 | Warrior | Arms | Maintain Thunder Clap | toggle | Off | Keep Thunder Clap's slow on the target, recasting it only when it is missing (that includes the levels before Mortal Strike). |
 | Warrior | Arms, Fury, Protection | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
 | Warrior | Arms, Fury, Protection | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
 | Warrior | Fury | Overpower Weaving | toggle | On | Swaps to Battle Stance for Overpower when it becomes usable, then back to Berserker Stance. |
+| Warrior | Fury | Heroic Strike Threshold | slider | 40 | Heroic Strike is queued once your rage is at or above this. |
+| Warrior | Fury | Heroic Strike Threshold (Cooldowns Away) | slider | 60 | While neither Bloodthirst nor Whirlwind is ready within one GCD, Heroic Strike is queued once your rage is above this. |
+| Warrior | Fury | Cleave Threshold | slider | 25 | With more than one enemy, Cleave is queued once your rage is at or above this. |
 | Warrior | Fury | Rend Weave | toggle | On | Swaps to Battle Stance to keep Rend on a single target outside Execute range, then back to Berserker Stance. |
+| Warrior | Protection | Heroic Strike Threshold | slider | 20 | Heroic Strike is queued once your rage is at or above this. |
 | Warrior | Protection | Execute Swap | toggle | Off | Below 20% target health, swaps to Berserker Stance for Execute. |
 | Warrior | Protection | Use Recklessness | toggle | Off | Recommends Recklessness below 20% target health, in Berserker Stance (turn on Execute Swap). |
 | Warrior | Protection | Maintain Demoralizing Shout | toggle | Off | Keep Demoralizing Shout on the target, as a raid tank does. |
@@ -79,6 +86,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Warrior | Protection | Shield Wall Threshold | slider | 35 | Recommend Shield Wall in the Defensives display when your health falls below this percent. |
 | Druid | Balance, Feral, Guardian | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Druid | Balance, Feral, Guardian | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Druid | Balance, Feral, Guardian | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Druid | Balance | Barkskin Threshold | slider | 50 | Recommend Barkskin in the Defensives display when your health falls below this percent. |
 | Druid | Feral, Guardian | Always Behind | toggle | Off | Hekili assumes you are always behind the target. |
 | Druid | Feral, Guardian | Bleed-Immune Target | toggle | Off | Hekili treats your target as immune to bleeds: no Rip, Rake or Lacerate, and Ferocious Bite or Swipe instead. |
@@ -117,6 +125,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Druid | Guardian | Short Fight Length | slider | 60 | A fight this long or shorter counts as a short fight. |
 | Rogue | Assassination, Combat, Subtlety | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Rogue | Assassination, Combat, Subtlety | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Rogue | Assassination, Combat, Subtlety | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Rogue | Assassination, Combat, Subtlety | Evasion Threshold | slider | 50 | Recommend Evasion in the Defensives display when your health falls below this percent. |
 | Rogue | Assassination, Combat, Subtlety | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
 | Rogue | Assassination, Combat, Subtlety | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
@@ -128,6 +137,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Rogue | Assassination, Combat, Subtlety | Prioritise Slice and Dice | toggle | Off | Refreshes Slice and Dice before your damage finishers. |
 | Paladin | Protection, Retribution | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Paladin | Protection, Retribution | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Paladin | Protection, Retribution | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Paladin | Protection, Retribution | Divine Shield Threshold | slider | 20 | Recommend Divine Shield in the Defensives display when your health falls below this percent. |
 | Paladin | Protection, Retribution | Divine Protection Threshold | slider | 20 | Recommend Divine Protection in the Defensives display when your health falls below this percent. |
 | Paladin | Protection, Retribution | Lay on Hands Threshold | slider | 15 | Recommend Lay on Hands in the Defensives display when your health falls below this percent. |
@@ -138,10 +148,12 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Paladin | Retribution | Seal | choice | Both | Which seal you keep up. |
 | Shaman | Elemental, Enhancement | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Shaman | Elemental, Enhancement | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Shaman | Elemental, Enhancement | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Shaman | Elemental, Enhancement | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
 | Shaman | Elemental, Enhancement | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Deterrence Threshold | slider | 35 | Recommend Deterrence in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
@@ -154,18 +166,21 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Hunter | Survival | Rapid Fire at the Pull | toggle | Off | Opens the fight with Rapid Fire; off, Rapid Fire waits 5 seconds into the fight. |
 | Mage | Arcane, Fire, Frost | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Mage | Arcane, Fire, Frost | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Mage | Arcane, Fire, Frost | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Mage | Arcane, Fire, Frost | Ice Block Threshold | slider | 15 | Recommend Ice Block in the Defensives display when your health falls below this percent. |
 | Mage | Arcane, Fire, Frost | Ice Barrier Threshold | slider | 60 | Recommend Ice Barrier in the Defensives display when your health falls below this percent. |
 | Mage | Arcane, Fire, Frost | Mana Shield Threshold | slider | 35 | Recommend Mana Shield in the Defensives display when your health falls below this percent. |
 | Mage | Arcane, Fire, Frost | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Priest | Shadow | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Prefer Starshards | toggle | Off | Shadow only, and only when you know Starshards (the Night Elf racial). |
 | Priest | Shadow | Power Word: Shield Threshold | slider | 50 | Recommend Power Word: Shield in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Desperate Prayer Threshold | slider | 40 | Recommend Desperate Prayer in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
 | Warlock | Affliction, Demonology, Destruction | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Warlock | Affliction, Demonology, Destruction | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
+| Warlock | Affliction, Demonology, Destruction | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Warlock | Affliction, Demonology, Destruction | Assigned Curse | choice | Curse of the Elements | The curse the wowsims.com priority keeps on the target (wowsims's Curses option). |
 | Warlock | Affliction, Demonology, Destruction | Death Coil Threshold | slider | 35 | Recommend Death Coil in the Defensives display when your health falls below this percent. |
 | Warlock | Affliction, Demonology, Destruction | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |

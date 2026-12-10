@@ -143,14 +143,21 @@ The table below lists every class setting the shipped class packs register, gene
 |---|---|---|---|---|---|
 | Warrior | Arms, Fury, Protection | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Warrior | Arms, Fury, Protection | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Warrior | Arms, Fury, Protection | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Warrior | Arms, Fury | `sunder_armor` | Sunder Armor | choice | Help |
+| Warrior | Arms | `heroic_strike_rage` | Heroic Strike Threshold | slider | 90 |
+| Warrior | Arms, Protection | `cleave_rage` | Cleave Threshold | slider | 40 |
 | Warrior | Arms, Fury | `wowsims_recklessness` | Use Recklessness | toggle | Off |
 | Warrior | Arms | `wowsims_stance_dance` | Stance Dance | toggle | On |
 | Warrior | Arms | `maintain_thunder_clap` | Maintain Thunder Clap | toggle | Off |
 | Warrior | Arms, Fury, Protection | `stoneform_health` | Stoneform Threshold | slider | 50 |
 | Warrior | Arms, Fury, Protection | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |
 | Warrior | Fury | `overpower_weaving` | Overpower Weaving | toggle | On |
+| Warrior | Fury | `heroic_strike_rage` | Heroic Strike Threshold | slider | 40 |
+| Warrior | Fury | `heroic_strike_rage_cooldowns` | Heroic Strike Threshold (Cooldowns Away) | slider | 60 |
+| Warrior | Fury | `cleave_rage` | Cleave Threshold | slider | 25 |
 | Warrior | Fury | `wowsims_rend_weave` | Rend Weave | toggle | On |
+| Warrior | Protection | `heroic_strike_rage` | Heroic Strike Threshold | slider | 20 |
 | Warrior | Protection | `wowsims_execute_swap` | Execute Swap | toggle | Off |
 | Warrior | Protection | `wowsims_recklessness` | Use Recklessness | toggle | Off |
 | Warrior | Protection | `maintain_demoralizing_shout` | Maintain Demoralizing Shout | toggle | Off |
@@ -158,6 +165,7 @@ The table below lists every class setting the shipped class packs register, gene
 | Warrior | Protection | `shield_wall_health` | Shield Wall Threshold | slider | 35 |
 | Druid | Balance, Feral, Guardian | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Druid | Balance, Feral, Guardian | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Druid | Balance, Feral, Guardian | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Druid | Balance | `barkskin_health` | Barkskin Threshold | slider | 50 |
 | Druid | Feral, Guardian | `behind` | Always Behind | toggle | Off |
 | Druid | Feral, Guardian | `bleed_immune` | Bleed-Immune Target | toggle | Off |
@@ -196,6 +204,7 @@ The table below lists every class setting the shipped class packs register, gene
 | Druid | Guardian | `short_fight_length` | Short Fight Length | slider | 60 |
 | Rogue | Assassination, Combat, Subtlety | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Rogue | Assassination, Combat, Subtlety | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Rogue | Assassination, Combat, Subtlety | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Rogue | Assassination, Combat, Subtlety | `evasion_health` | Evasion Threshold | slider | 50 |
 | Rogue | Assassination, Combat, Subtlety | `stoneform_health` | Stoneform Threshold | slider | 50 |
 | Rogue | Assassination, Combat, Subtlety | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |
@@ -207,6 +216,7 @@ The table below lists every class setting the shipped class packs register, gene
 | Rogue | Assassination, Combat, Subtlety | `prio_slice_and_dice` | Prioritise Slice and Dice | toggle | Off |
 | Paladin | Protection, Retribution | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Paladin | Protection, Retribution | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Paladin | Protection, Retribution | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Paladin | Protection, Retribution | `divine_shield_health` | Divine Shield Threshold | slider | 20 |
 | Paladin | Protection, Retribution | `divine_protection_health` | Divine Protection Threshold | slider | 20 |
 | Paladin | Protection, Retribution | `lay_on_hands_health` | Lay on Hands Threshold | slider | 15 |
@@ -217,10 +227,12 @@ The table below lists every class setting the shipped class packs register, gene
 | Paladin | Retribution | `seal` | Seal | choice | Both |
 | Shaman | Elemental, Enhancement | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Shaman | Elemental, Enhancement | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Shaman | Elemental, Enhancement | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Shaman | Elemental, Enhancement | `stoneform_health` | Stoneform Threshold | slider | 50 |
 | Shaman | Elemental, Enhancement | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Hunter | Beast Mastery, Marksmanship, Survival | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `deterrence_health` | Deterrence Threshold | slider | 35 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `stoneform_health` | Stoneform Threshold | slider | 50 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |
@@ -233,18 +245,21 @@ The table below lists every class setting the shipped class packs register, gene
 | Hunter | Survival | `rapid_fire_at_pull` | Rapid Fire at the Pull | toggle | Off |
 | Mage | Arcane, Fire, Frost | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Mage | Arcane, Fire, Frost | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Mage | Arcane, Fire, Frost | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Mage | Arcane, Fire, Frost | `ice_block_health` | Ice Block Threshold | slider | 15 |
 | Mage | Arcane, Fire, Frost | `ice_barrier_defensive_health` | Ice Barrier Threshold | slider | 60 |
 | Mage | Arcane, Fire, Frost | `mana_shield_health` | Mana Shield Threshold | slider | 35 |
 | Mage | Arcane, Fire, Frost | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |
 | Priest | Shadow | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Priest | Shadow | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Priest | Shadow | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Priest | Shadow | `prefer_starshards` | Prefer Starshards | toggle | Off |
 | Priest | Shadow | `power_word_shield_health` | Power Word: Shield Threshold | slider | 50 |
 | Priest | Shadow | `desperate_prayer_health` | Desperate Prayer Threshold | slider | 40 |
 | Priest | Shadow | `stoneform_health` | Stoneform Threshold | slider | 50 |
 | Warlock | Affliction, Demonology, Destruction | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Warlock | Affliction, Demonology, Destruction | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
+| Warlock | Affliction, Demonology, Destruction | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Warlock | Affliction, Demonology, Destruction | `assigned_curse` | Assigned Curse | choice | Curse of the Elements |
 | Warlock | Affliction, Demonology, Destruction | `death_coil_defensive_health` | Death Coil Threshold | slider | 35 |
 | Warlock | Affliction, Demonology, Destruction | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |

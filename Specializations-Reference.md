@@ -151,6 +151,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Shaman | Elemental, Enhancement | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Shaman | Elemental, Enhancement | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |
 | Shaman | Elemental, Enhancement | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
+| Shaman | Elemental | Shield | choice | Water Shield | The shield you keep up, before the pull and in combat. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
@@ -159,9 +160,9 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Hunter | Beast Mastery, Marksmanship, Survival | Shatter Curse Threshold | slider | 50 | Recommend Shatter Curse in the Defensives display when your health falls below this percent. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Use Multi-Shot | toggle | Off | Recommends Multi-Shot in the rotation. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Use Aimed Shot | toggle | On | Recommends Aimed Shot in the rotation. |
+| Hunter | Beast Mastery, Marksmanship, Survival | Use Sniper Shot | toggle | On | Recommends Sniper Shot before the pull and in the rotation. |
 | Hunter | Beast Mastery | Use Summon Hawk | toggle | On | Recommends Summon Hawk in the rotation. |
 | Hunter | Beast Mastery, Marksmanship, Survival | Use Arcane Shot | toggle | On | Recommends Arcane Shot in the rotation. |
-| Hunter | Marksmanship, Survival | Use Sniper Shot | toggle | On | Recommends Sniper Shot before the pull and in the rotation. |
 | Hunter | Marksmanship, Survival | Use Summon Hawk | toggle | Off | Recommends Summon Hawk in the rotation. |
 | Hunter | Survival | Rapid Fire at the Pull | toggle | Off | Opens the fight with Rapid Fire; off, Rapid Fire waits 5 seconds into the fight. |
 | Mage | Arcane, Fire, Frost | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
@@ -175,6 +176,8 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Priest | Shadow | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Prefer Starshards | toggle | Off | Shadow only, and only when you know Starshards (the Night Elf racial). |
+| Priest | Shadow | Use Vampiric Embrace | toggle | Off | Recommends Vampiric Embrace in the rotation. |
+| Priest | Shadow | Inner Focus on Starshards | toggle | Off | Shadow only, and only when you know Starshards (the Night Elf racial) and Inner Focus. |
 | Priest | Shadow | Power Word: Shield Threshold | slider | 50 | Recommend Power Word: Shield in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Desperate Prayer Threshold | slider | 40 | Recommend Desperate Prayer in the Defensives display when your health falls below this percent. |
 | Priest | Shadow | Stoneform Threshold | slider | 50 | Recommend Stoneform in the Defensives display when your health falls below this percent. |

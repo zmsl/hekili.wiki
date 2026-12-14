@@ -49,9 +49,9 @@ The table below lists every field, shown for the Warrior's Arms priority: list n
 | Action Lists | Cancel | button | In some cases | n/a | n/a |
 | Action Lists | Enabled | toggle | Yes | n/a | If disabled, this entry will not be shown even if its criteria are met. |
 | Action Lists | Create New Entry | button | In some cases | n/a | n/a |
-| Action Lists | Action | choice | Yes | 173 choices | Select the action that will be recommended when this entry's criteria are met. |
-| Action Lists | Action Name | choice | In some cases | 173 choices | Specify the action to cancel; the result is that the addon will allow the channel to be removed immediately. |
-| Action Lists | Buff Name | choice | In some cases | 29 choices | Specify the buff to remove. |
+| Action Lists | Action | choice | Yes | 174 choices | Select the action that will be recommended when this entry's criteria are met. |
+| Action Lists | Action Name | choice | In some cases | 174 choices | Specify the action to cancel; the result is that the addon will allow the channel to be removed immediately. |
+| Action Lists | Buff Name | choice | In some cases | 30 choices | Specify the buff to remove. |
 | Action Lists | Action List | choice | In some cases | cd_racials; cd_trinkets; pre_pull_move; pre_pull_stance; precombat; sunder_armor; sunder_armor_refresh | n/a |
 | Action Lists | Max Energy | toggle | In some cases | n/a | When checked, this entry waits until the player has enough energy for the ability's full bonus from extra energy. |
 | Action Lists | Potion | choice | In some cases | Default | n/a |

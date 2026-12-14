@@ -230,6 +230,7 @@ The table below lists every class setting the shipped class packs register, gene
 | Shaman | Elemental, Enhancement | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Shaman | Elemental, Enhancement | `stoneform_health` | Stoneform Threshold | slider | 50 |
 | Shaman | Elemental, Enhancement | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |
+| Shaman | Elemental | `shield` | Shield | choice | Water Shield |
 | Hunter | Beast Mastery, Marksmanship, Survival | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
@@ -238,9 +239,9 @@ The table below lists every class setting the shipped class packs register, gene
 | Hunter | Beast Mastery, Marksmanship, Survival | `shatter_curse_health` | Shatter Curse Threshold | slider | 50 |
 | Hunter | Beast Mastery, Marksmanship, Survival | `use_multi_shot` | Use Multi-Shot | toggle | Off |
 | Hunter | Beast Mastery, Marksmanship, Survival | `use_aimed_shot` | Use Aimed Shot | toggle | On |
+| Hunter | Beast Mastery, Marksmanship, Survival | `use_sniper_shot` | Use Sniper Shot | toggle | On |
 | Hunter | Beast Mastery | `use_summon_hawk` | Use Summon Hawk | toggle | On |
 | Hunter | Beast Mastery, Marksmanship, Survival | `use_arcane_shot` | Use Arcane Shot | toggle | On |
-| Hunter | Marksmanship, Survival | `use_sniper_shot` | Use Sniper Shot | toggle | On |
 | Hunter | Marksmanship, Survival | `use_summon_hawk` | Use Summon Hawk | toggle | Off |
 | Hunter | Survival | `rapid_fire_at_pull` | Rapid Fire at the Pull | toggle | Off |
 | Mage | Arcane, Fire, Frost | `healthstone_health` | Healthstone Threshold | slider | 30 |
@@ -254,6 +255,8 @@ The table below lists every class setting the shipped class packs register, gene
 | Priest | Shadow | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
 | Priest | Shadow | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Priest | Shadow | `prefer_starshards` | Prefer Starshards | toggle | Off |
+| Priest | Shadow | `use_vampiric_embrace` | Use Vampiric Embrace | toggle | Off |
+| Priest | Shadow | `inner_focus_starshards` | Inner Focus on Starshards | toggle | Off |
 | Priest | Shadow | `power_word_shield_health` | Power Word: Shield Threshold | slider | 50 |
 | Priest | Shadow | `desperate_prayer_health` | Desperate Prayer Threshold | slider | 40 |
 | Priest | Shadow | `stoneform_health` | Stoneform Threshold | slider | 50 |

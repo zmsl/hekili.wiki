@@ -145,7 +145,7 @@ The table below lists every class setting the shipped class packs register, gene
 | Warrior | Arms, Fury, Protection | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
 | Warrior | Arms, Fury, Protection | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Warrior | Arms, Fury | `sunder_armor` | Sunder Armor | choice | Help |
-| Warrior | Arms | `heroic_strike_rage` | Heroic Strike Threshold | slider | 90 |
+| Warrior | Arms | `heroic_strike_rage` | Heroic Strike Threshold | slider | 80 |
 | Warrior | Arms, Protection | `cleave_rage` | Cleave Threshold | slider | 40 |
 | Warrior | Arms, Fury | `wowsims_recklessness` | Use Recklessness | toggle | Off |
 | Warrior | Arms | `wowsims_stance_dance` | Stance Dance | toggle | On |

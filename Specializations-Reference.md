@@ -66,7 +66,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Warrior | Arms, Fury, Protection | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
 | Warrior | Arms, Fury, Protection | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Warrior | Arms, Fury | Sunder Armor | choice | Help | None: never uses Sunder Armor. |
-| Warrior | Arms | Heroic Strike Threshold | slider | 90 | Heroic Strike is queued once your rage is at or above this. |
+| Warrior | Arms | Heroic Strike Threshold | slider | 80 | Heroic Strike is queued once your rage is at or above this. |
 | Warrior | Arms, Protection | Cleave Threshold | slider | 40 | With more than one enemy, Cleave is queued once your rage is at or above this. |
 | Warrior | Arms, Fury | Use Recklessness | toggle | Off | Recommends Recklessness when another use still fits in the fight or the fight is about to end, and lines your racial and trinket cooldowns up with it. |
 | Warrior | Arms | Stance Dance | toggle | On | Fights from Battle Stance. |

@@ -214,6 +214,15 @@ The table below lists every class setting the shipped class packs register, gene
 | Rogue | Assassination, Combat, Subtlety | `use_ambush_opener` | Use Ambush Opener | toggle | Off |
 | Rogue | Assassination, Combat, Subtlety | `use_vanish_for_damage` | Use Vanish for Damage | toggle | On |
 | Rogue | Assassination, Combat, Subtlety | `prio_slice_and_dice` | Prioritise Slice and Dice | toggle | Off |
+| Rogue | Assassination, Combat, Subtlety | `snd_minimum_energy` | Slice and Dice Minimum Energy | slider | 0 |
+| Rogue | Assassination, Combat, Subtlety | `snd_max_combo_points` | Slice and Dice Combo Point Cap | slider | 3 |
+| Rogue | Assassination, Combat, Subtlety | `snd_only_with_bleeds_up` | Slice and Dice Only With Bleeds | toggle | Off |
+| Rogue | Assassination, Combat, Subtlety | `thistle_tea_during_death_mark` | 7676 During Death Mark | toggle | Off |
+| Rogue | Assassination, Combat, Subtlety | `thistle_tea_only_during_eureka` | 7676 Only During Eureka! | toggle | Off |
+| Rogue | Assassination, Combat, Subtlety | `shank_energy_cap` | Shank Energy Cap | slider | 80 |
+| Rogue | Assassination, Combat, Subtlety | `cooldowns_without_snd_or_death_mark` | No Wait for Slice and Dice or Death Mark | toggle | Off |
+| Rogue | Assassination, Combat, Subtlety | `preparation_energy_cap` | Preparation Energy Cap | slider | 75 |
+| Rogue | Assassination, Combat, Subtlety | `preparation_after_vanish` | Preparation After Vanish | toggle | Off |
 | Paladin | Protection, Retribution | `healthstone_health` | Healthstone Threshold | slider | 30 |
 | Paladin | Protection, Retribution | `healing_potion_health` | Healing Potion Threshold | slider | 25 |
 | Paladin | Protection, Retribution | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |

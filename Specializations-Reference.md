@@ -135,6 +135,15 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Rogue | Assassination, Combat, Subtlety | Use Ambush Opener | toggle | Off | Opens the fight with Ambush when you start in Stealth. |
 | Rogue | Assassination, Combat, Subtlety | Use Vanish for Damage | toggle | On | Recommends Vanish during the fight, then Garrote from the Stealth it gives, while Garrote's effect is not on the target. |
 | Rogue | Assassination, Combat, Subtlety | Prioritise Slice and Dice | toggle | Off | Refreshes Slice and Dice before your damage finishers. |
+| Rogue | Assassination, Combat, Subtlety | Slice and Dice Minimum Energy | slider | 0 | With Death Mark, waits for this much energy before Slice and Dice. |
+| Rogue | Assassination, Combat, Subtlety | Slice and Dice Combo Point Cap | slider | 3 | With Death Mark, casts Slice and Dice at up to this many combo points. |
+| Rogue | Assassination, Combat, Subtlety | Slice and Dice Only With Bleeds | toggle | Off | With Death Mark, casts Slice and Dice only while Garrote, Death Mark and Rupture are all on the target. |
+| Rogue | Assassination, Combat, Subtlety | 7676 During Death Mark | toggle | Off | With Death Mark, uses 7676 at 25 energy or less while Death Mark is on the target and you have fewer than 3 combo points, in place of its usual timing. |
+| Rogue | Assassination, Combat, Subtlety | 7676 Only During Eureka! | toggle | Off | With Eureka!, uses 7676 only while Eureka! |
+| Rogue | Assassination, Combat, Subtlety | Shank Energy Cap | slider | 80 | Uses Shank only at or below this much energy. |
+| Rogue | Assassination, Combat, Subtlety | No Wait for Slice and Dice or Death Mark | toggle | Off | Uses your trinkets, racial abilities and the other cooldowns the priority saves for Slice and Dice or Death Mark as soon as they are ready. |
+| Rogue | Assassination, Combat, Subtlety | Preparation Energy Cap | slider | 75 | Uses Preparation only at or below this much energy. |
+| Rogue | Assassination, Combat, Subtlety | Preparation After Vanish | toggle | Off | Also waits for Vanish to be on cooldown before Preparation. |
 | Paladin | Protection, Retribution | Healthstone Threshold | slider | 30 | Recommend Healthstone in the Defensives display when your health falls below this percent. |
 | Paladin | Protection, Retribution | Healing Potion Threshold | slider | 25 | Recommend Healing Potion in the Defensives display when your health falls below this percent. |
 | Paladin | Protection, Retribution | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |

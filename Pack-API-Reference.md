@@ -30,7 +30,7 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterCycle` | `func` | class | n/a |
 | `RegisterEvent` | `event, func` | class | Shaman, Hunter |
 | `RegisterGcdMod` | `def` | class | Druid |
-| `RegisterGear` | `...` | class | Druid, Rogue, Paladin, Shaman, Hunter, Warlock |
+| `RegisterGear` | `...` | class | Druid, Rogue, Paladin, Shaman, Hunter, Mage, Warlock |
 | `RegisterHook` | `hook, func, noState` | class | Warrior, Druid, Rogue, Shaman, Hunter |
 | `RegisterOptions` | `options` | class | n/a |
 | `RegisterPack` | `name, version, import` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
@@ -43,16 +43,17 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterPotions` | `potions` | class | n/a |
 | `RegisterPower` | `power, id, aura` | class | n/a |
 | `RegisterPowers` | `powers` | class | n/a |
+| `RegisterPreset` | `name, preset, ...` | class | Rogue |
 | `RegisterPriority` | `name, version, notes, priority` | class | n/a |
 | `RegisterPvpTalents` | `pvp` | class | n/a |
 | `RegisterRangeFilter` | `name, func` | class | n/a |
 | `RegisterRanges` | `...` | class | n/a |
-| `RegisterReaction` | `name, data` | class | Warrior, Paladin, Priest, Warlock |
+| `RegisterReaction` | `name, data` | class | Warrior, Paladin, Shaman, Priest, Warlock |
 | `RegisterRecheck` | `func` | class | n/a |
 | `RegisterRegenMod` | `def` | shared, race | Shared |
 | `RegisterResource` | `resourceID, regen, model, meta` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterResourceMod` | `def` | shared, race | Shared |
-| `RegisterSelector` | `key, target, condition` | class | Druid, Paladin, Mage, Warlock |
+| `RegisterSelector` | `key, target, condition` | class | Warrior, Druid, Paladin, Mage, Warlock |
 | `RegisterSetBonus` | `key, spellID` | class | Druid, Paladin, Hunter, Warlock |
 | `RegisterSetBonuses` | `...` | class | n/a |
 | `RegisterSetting` | `key, value, option, ...` | class, shared | Shared, Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
@@ -148,7 +149,7 @@ Both layers read both kinds of modifier, so an ability's own `spend` and `gcd` n
 
 ### Talents, specs and gear
 
-`RegisterTalents({ [key] = { tree, spellID, maxRank } })` lists the class's talents. `RegisterSelector(key, { spec, pack }, condition)` picks a spec and its priority from the talents. Both are on [Pack talents, specs and selectors](Pack-Talents-Specs-And-Selectors). `RegisterPvpTalents` is inherited; no class pack uses it.
+`RegisterTalents({ [key] = { tree, spellID, maxRank } })` lists the class's talents. `RegisterSelector(key, { spec, pack }, condition)` picks a spec and its priority from the talents and the main hand's size. Both are on [Pack talents, specs and selectors](Pack-Talents-Specs-And-Selectors). `RegisterPvpTalents` is inherited; no class pack uses it.
 
 `RegisterGear(key, itemID, ...)` names an item or a set by item IDs, and `RegisterSetBonus(key, spellID)` a set bonus by its hidden aura; both are read as `set_bonus.<key>`. From `src/Hekili_Hunter/Hunter.lua`:
 

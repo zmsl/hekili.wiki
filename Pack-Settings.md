@@ -148,7 +148,7 @@ The table below lists every class setting the shipped class packs register, gene
 | Warrior | Arms, Fury, Protection | `use_defensive_items_health` | Defensive Item Threshold | slider | 50 |
 | Warrior | Arms, Fury | `sunder_armor` | Sunder Armor | choice | Help |
 | Warrior | Arms | `heroic_strike_rage` | Heroic Strike Threshold | slider | 80 |
-| Warrior | Arms, Protection | `cleave_rage` | Cleave Threshold | slider | 40 |
+| Warrior | Arms | `cleave_rage` | Cleave Threshold | slider | 30 |
 | Warrior | Arms, Fury | `wowsims_recklessness` | Use Recklessness | toggle | Off |
 | Warrior | Arms | `wowsims_stance_dance` | Stance Dance | toggle | On |
 | Warrior | Arms | `maintain_thunder_clap` | Maintain Thunder Clap | toggle | Off |
@@ -160,6 +160,7 @@ The table below lists every class setting the shipped class packs register, gene
 | Warrior | Fury | `cleave_rage` | Cleave Threshold | slider | 25 |
 | Warrior | Fury | `wowsims_rend_weave` | Rend Weave | toggle | On |
 | Warrior | Protection | `heroic_strike_rage` | Heroic Strike Threshold | slider | 20 |
+| Warrior | Protection | `cleave_rage` | Cleave Threshold | slider | 40 |
 | Warrior | Protection | `wowsims_execute_swap` | Execute Swap | toggle | Off |
 | Warrior | Protection | `wowsims_recklessness` | Use Recklessness | toggle | Off |
 | Warrior | Protection | `maintain_demoralizing_shout` | Maintain Demoralizing Shout | toggle | Off |

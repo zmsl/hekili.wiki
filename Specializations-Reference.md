@@ -80,7 +80,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Warrior | Arms, Fury, Protection | Defensive Item Threshold | slider | 50 | Recommend a defensive on-use item you wear (a trinket or other gear) in the Defensives display when your health falls below this percent. |
 | Warrior | Arms, Fury | Sunder Armor | choice | Help | None: never uses Sunder Armor. |
 | Warrior | Arms | Heroic Strike Threshold | slider | 80 | Heroic Strike is queued once your rage is at or above this. |
-| Warrior | Arms, Protection | Cleave Threshold | slider | 40 | With more than one enemy, Cleave is queued once your rage is at or above this. |
+| Warrior | Arms | Cleave Threshold | slider | 30 | With more than one enemy, Cleave is queued once your rage is at or above this. |
 | Warrior | Arms, Fury | Use Recklessness | toggle | Off | Recommends Recklessness when another use still fits in the fight or the fight is about to end, and lines your racial and trinket cooldowns up with it. |
 | Warrior | Arms | Stance Dance | toggle | On | Fights from Battle Stance. |
 | Warrior | Arms | Maintain Thunder Clap | toggle | Off | Keep Thunder Clap's slow on the target, recasting it only when it is missing (that includes the levels before Mortal Strike). |
@@ -92,6 +92,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Warrior | Fury | Cleave Threshold | slider | 25 | With more than one enemy, Cleave is queued once your rage is at or above this. |
 | Warrior | Fury | Rend Weave | toggle | On | Swaps to Battle Stance to keep Rend on a single target outside Execute range, then back to Berserker Stance. |
 | Warrior | Protection | Heroic Strike Threshold | slider | 20 | Heroic Strike is queued once your rage is at or above this. |
+| Warrior | Protection | Cleave Threshold | slider | 40 | With more than one enemy, Cleave is queued once your rage is at or above this. |
 | Warrior | Protection | Execute Swap | toggle | Off | Below 20% target health, swaps to Berserker Stance for Execute. |
 | Warrior | Protection | Use Recklessness | toggle | Off | Recommends Recklessness below 20% target health, in Berserker Stance (turn on Execute Swap). |
 | Warrior | Protection | Maintain Demoralizing Shout | toggle | Off | Keep Demoralizing Shout on the target, as a raid tank does. |

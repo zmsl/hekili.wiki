@@ -131,7 +131,7 @@ The settings in the table below appear on **Specialization Settings** for the sp
 | Druid | Feral, Guardian | Shifting Power Energy (Fast Cooldown) | slider | 48 | Shifting Power is used at or below this energy instead while its cooldown is under 8 seconds (the 272427), in a build with neither Blood Frenzy nor Shredding Attacks, outside a short fight. |
 | Druid | Feral, Guardian | Innervate Mana Threshold | slider | 1400 | Innervate is used below this mana. |
 | Druid | Feral, Guardian | Innervate Minimum Fight Time | slider | 15 | Innervate is used only while the fight has at least this long left. |
-| Druid | Feral, Guardian | Bleed-Immune Swipe Rage | slider | 30 | With Bleed-Immune Target on, the rage Swipe needs. |
+| Druid | Feral, Guardian | Bleed-Immune Swipe Rage | slider | 30 | With Bleed-Immune Target on, the rage Swipe needs against fewer than three enemies. |
 | Druid | Feral, Guardian | Maintain Demoralizing Roar | toggle | Off | Keep Demoralizing Roar on the target, as a raid tank does, and recast it only when it is missing (that includes the levels before Lacerate). |
 | Druid | Feral, Guardian | Barkskin Threshold (Bear Form) | slider | 60 | Recommend Barkskin in the Defensives display when your health falls below this percent while in Bear Form. |
 | Druid | Feral, Guardian | Frenzied Regeneration Threshold | slider | 28 | Recommend Frenzied Regeneration in the Defensives display when your health falls below this percent. |

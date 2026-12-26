@@ -54,6 +54,16 @@ On-use trinkets that the class addons know, such as the Weakness Analyzer, Talis
 
 A Major Mana Potion, Demonic Rune, mana gem or Robe of the Archmage is recommended only while its largest possible restore fits under your maximum mana (with five seconds of mana regeneration beside it for the potion and the rune), so it never wastes mana.
 
+These wowsims.com priorities also recommend a Major Spellblasting Potion:
+
+- Balance and Elemental, unless your mana is under 80% and a Major Mana Potion comes first.
+- Shadow, but not against an elemental. In dungeons and raids the game hides what type an enemy is, so there it can still show.
+- Retribution, Retribution Seal of Fury and Holy Shock.
+- Affliction, while Corruption, Bane of Agony and Siphon Life are on the target.
+- Demonology, Destruction and Shadow Brand, while Bane of Doom is not on the target or has less than 30 seconds left.
+
+All of these show only with the **Potions** toggle on, and the potions share one cooldown.
+
 **Disable Gear and Items**, at the top of the page, stops every equipped item with a "Use:" effect, such as a trinket, from being recommended for that specialization.
 
 ## Check that it works

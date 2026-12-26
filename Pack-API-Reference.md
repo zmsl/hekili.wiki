@@ -57,9 +57,9 @@ The table is generated from the definitions. The "Offered by" column names the o
 | `RegisterSetBonus` | `key, spellID` | class | Druid, Paladin, Hunter, Warlock |
 | `RegisterSetBonuses` | `...` | class | n/a |
 | `RegisterSetting` | `key, value, option, ...` | class, shared | Shared, Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
-| `RegisterStateExpr` | `key, func` | class, shared | Shared, Warrior, Druid, Paladin, Shaman, Hunter, Warlock |
-| `RegisterStateFunction` | `key, func` | class | Warrior, Druid |
-| `RegisterStateTable` | `key, data` | class | Rogue |
+| `RegisterStateExpr` | `key, func, words` | class, shared | Shared, Warrior, Druid, Paladin, Shaman, Hunter, Warlock |
+| `RegisterStateFunction` | `key, func, words` | class | Warrior, Druid |
+| `RegisterStateTable` | `key, data, words` | class | Rogue |
 | `RegisterTalents` | `talents` | class | Warrior, Druid, Rogue, Paladin, Shaman, Hunter, Mage, Priest, Warlock |
 | `RegisterTotem` | `token, id, ...` | class | n/a |
 | `RegisterTotemSlots` | `slots` | class | Shaman |
@@ -205,6 +205,8 @@ spec:RegisterStateTable(
     })
 )
 ```
+
+All three calls take an optional last argument: the words a player reads about the name. It is a table with `label` (required), `doc` (one line, or a table with `summary`, `details`, `example` and `see`), `category`, `type` (`bool`, `number`, `seconds`, `count`, `percent`, `text` or `unknown`), `fields` (a state table's fields, each with its own words) and `say` (the sentences a condition reads back as: `yes` and `no`, or one per comparator). Write every text as `L["..."]`. A name without it still works and shows as it is written. An unknown key or a wrong type never stops the load: Hekili reports it at login and drops the words, and the name works as if it had none.
 
 `RegisterHook(name, fn, noState)` runs a function at a point of the simulation's cycle, such as `reset_precast` (each reset, before the forecast) or `runHandler` (each cast the simulation runs). With `noState` true the function keeps its own environment. From `src/Hekili_Warrior/Warrior.lua`, shortened:
 
